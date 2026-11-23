@@ -4,12 +4,295 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="0; url=privacy-policy.html">
-    <title>Gasolineras de Canarias</title>
+    <title>GasoCan: Gasolineras Canarias</title>
+    <meta name="description"
+        content="Compara el precio de la gasolina y el diésel en Canarias, mira a qué distancia está cada gasolinera y guarda tus favoritas. Gratis para Android e iPhone.">
+    <meta property="og:title" content="¿Te compensa desviarte para repostar? · GasoCan">
+    <meta property="og:description"
+        content="Si echas 40 litros, 5 céntimos menos por litro son 2 €. Compara precio y distancia en Canarias con GasoCan.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jadrdev.github.io/gasolineras_can/">
+    <style>
+        :root {
+            --bg: #f6f7fb;
+            --surface: #ffffff;
+            --text: #1d2330;
+            --muted: #5b6475;
+            --primary: #087be8;
+            --primary-text: #ffffff;
+            --accent: #16855b;
+            --border: #e3e6ee;
+            --shadow: 0 10px 30px rgba(20, 30, 60, 0.08);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f131a;
+                --surface: #181e28;
+                --text: #eef1f6;
+                --muted: #a3acbb;
+                --primary: #4ba3ff;
+                --primary-text: #0b1220;
+                --accent: #4fd49b;
+                --border: #2a3242;
+                --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 48px 16px 32px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 48px;
+            line-height: 1;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 2.4rem);
+            margin: 12px 0 8px;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .stores {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        .store {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: var(--primary-text);
+            font-weight: 600;
+            text-decoration: none;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .store.secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1.5px solid var(--border);
+        }
+
+        .store:hover {
+            filter: brightness(1.08);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            margin-bottom: 12px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        ol.steps {
+            margin: 16px 0 4px 20px;
+        }
+
+        ol.steps li {
+            margin-bottom: 6px;
+        }
+
+        .calc {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .calc label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .calc input {
+            width: 100%;
+            font: inherit;
+            font-size: 1.1rem;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .result {
+            grid-column: 1 / -1;
+            font-size: 1.15rem;
+        }
+
+        .features {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .features li::before {
+            content: "✓ ";
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            padding: 24px 16px 40px;
+        }
+
+        footer a {
+            color: var(--muted);
+        }
+
+        footer nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+    </style>
 </head>
 
 <body>
-    <p>Redirigiendo a la política de privacidad...</p>
+    <main>
+        <header>
+            <div class="logo" aria-hidden="true">⛽</div>
+            <h1>GasoCan: Gasolineras Canarias</h1>
+            <p class="tagline">Precios de gasolina y diésel en todas las islas, y puntos de recarga para eléctricos.</p>
+            <div class="stores">
+                <a class="store" href="https://play.google.com/store/apps/details?id=com.jadrdev.gasolinera">Google Play</a>
+                <a class="store secondary" href="https://apps.apple.com/es/app/id6832509598">App Store</a>
+            </div>
+        </header>
+
+        <section class="card" id="compensa-desviarse" aria-labelledby="desvio-titulo">
+            <h2 id="desvio-titulo">¿Te compensa desviarte para repostar?</h2>
+            <p>Si vas a echar 40 litros, una diferencia de 5 céntimos por litro son
+                <span class="highlight">2 €</span>. Antes de decidir si te merece la pena el desvío, compara el precio
+                y la distancia de dos gasolineras:</p>
+            <ol class="steps">
+                <li>Abre GasoCan y filtra por tu combustible.</li>
+                <li>Compara el precio y a qué distancia está cada estación.</li>
+                <li>Pon en tu perfil los litros que sueles echar y la app te dice cuánto te cuesta llenar en cada una.
+                </li>
+                <li>Si una te queda de paso a menudo, guárdala en favoritas y te avisamos cuando baje de precio.</li>
+            </ol>
+
+            <form class="calc" aria-label="Calculadora de ahorro" onsubmit="return false">
+                <div>
+                    <label for="litros">Litros que echas</label>
+                    <input id="litros" type="number" inputmode="decimal" min="1" max="200" step="1" value="40">
+                </div>
+                <div>
+                    <label for="centimos">Diferencia (céntimos por litro)</label>
+                    <input id="centimos" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="5">
+                </div>
+                <p class="result" id="resultado" aria-live="polite">Te ahorras <span class="highlight">2,00 €</span> en
+                    este repostaje.</p>
+            </form>
+        </section>
+
+        <section class="card" aria-labelledby="que-hace">
+            <h2 id="que-hace">Qué puedes hacer con GasoCan</h2>
+            <ul class="features">
+                <li>Ver los precios de cada gasolinera de Canarias, con la fecha de su última actualización.</li>
+                <li>Buscar por nombre, marca o municipio, y verlas en lista o en el mapa.</li>
+                <li>Guardar tus gasolineras favoritas y recibir un aviso cuando bajen de precio.</li>
+                <li>Encontrar puntos de recarga para coches eléctricos y ver si están libres ahora.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <nav aria-label="Enlaces legales">
+            <a href="privacy-policy.html">Política de privacidad</a>
+            <a href="delete-account.html">Eliminar mi cuenta</a>
+            <a href="https://www.jadrdev.com/">JadrDev</a>
+        </nav>
+        <p>Precios de carburantes vía Precioil (datos oficiales del Ministerio para la Transición Ecológica). Puntos de recarga de mapaREVE (Red Eléctrica).</p>
+    </footer>
+
+    <script>
+        (function () {
+            var litros = document.getElementById('litros');
+            var centimos = document.getElementById('centimos');
+            var resultado = document.getElementById('resultado');
+            var euros = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+
+            function actualizar() {
+                var l = parseFloat(litros.value);
+                var c = parseFloat(centimos.value);
+                if (!(l > 0) || !(c >= 0)) {
+                    resultado.textContent = 'Introduce los litros y la diferencia de precio.';
+                    return;
+                }
+                resultado.innerHTML = 'Te ahorras <span class="highlight">' + euros.format(l * c / 100) +
+                    '</span> en este repostaje.';
+            }
+
+            litros.addEventListener('input', actualizar);
+            centimos.addEventListener('input', actualizar);
+        })();
+    </script>
 </body>
 
 </html>
