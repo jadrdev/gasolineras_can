@@ -1,0 +1,56 @@
+# Post diario «La gasolina más barata hoy» en Facebook e Instagram, hacia las
+# 10:00 de Canarias. GitHub lanza las tareas programadas en hora UTC y a veces
+# con unos minutos de retraso: hay una para invierno (9:55 UTC) y otra para
+# verano (8:55 UTC), y cada día solo publica la que toca según el horario de
+# Canarias (aunque GitHub la lance tarde).
+# Corre en macOS por las letras de Apple que usa la imagen.
+# Secreto necesario: META_TOKEN (ver store/redes/publicar_diario.py).
+name: Post diario
+
+on:
+  schedule:
+    - cron: "55 8 * * *"
+    - cron: "55 9 * * *"
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Solo comprobar el token, sin publicar"
+        type: boolean
+        default: true
+
+jobs:
+  publicar:
+    runs-on: macos-15
+    env:
+      TZ: Atlantic/Canary
+    steps:
+      - name: ¿Toca hoy a esta hora?
+        id: hora
+        run: |
+          case "${{ github.event.schedule }}|$(date +%z)" in
+            "|"*|"55 9 * * *|+0000"|"55 8 * * *|+0100") TOCA=si ;;
+            *) TOCA=no ;;
+          esac
+          if [ "$TOCA" = no ]; then
+            echo "Hoy publica la otra tarea (Canarias está en $(date +%Z))."
+            echo "toca=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "toca=si" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.hora.outputs.toca == 'si'
+      - name: Generar imagen y texto
+        if: steps.hora.outputs.toca == 'si'
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          echo "CARPETA=$(python3 store/redes/generar_diario.py)" >> "$GITHUB_ENV"
+      - name: Publicar
+        if: steps.hora.outputs.toca == 'si'
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: python3 store/redes/publicar_diario.py "$CARPETA" ${{ inputs.prueba && '--prueba' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: steps.hora.outputs.toca == 'si'
+        with:
+          name: post-diario
+          path: ${{ env.CARPETA }}
