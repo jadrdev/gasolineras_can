@@ -51,4 +51,4 @@ Orden: Precios, Cómo va, Eléctricos, Quién soy. En «Precios» conviene ir a�
 
 ## Historia: mención en La Ola (02/12/2026)
 
-`historias/la-ola.png` (se genera con `generar_instagram.py la-ola`). En Instagram, añadir la pegatina de **enlace** a https://laola.substack.com/p/la-ola-brief-and-fresh-serie-28 en el hueco sobre el móvil y guardarla en el destacado **Quién soy**. La web de la app tiene la misma mención en «Han hablado de GasoCan».
+`historias/la-ola.png` (se genera con `generar_instagram.py la-ola`). En Instagram, añadir la pegatina de **enlace** a https://laola.substack.com/p/la-ola-brief-and-fresh-serie-28 (desde el móvil; Business Suite no deja ponerla) y guardarla en el destacado **Quién soy**. La web de la app tiene la misma mención en «Han hablado de GasoCan».

@@ -228,7 +228,7 @@ def historia_la_ola():
     tx, ty = (w - tel.width) // 2, top + alto + 230
     lienzo.alpha_composite(g.sombra(tel, 20, 30), (tx - 60, ty - 60))
     lienzo.alpha_composite(tel, (tx, ty))
-    texto_centrado(ImageDraw.Draw(lienzo), top + alto + 70, "Gracias, Charlie. Enlace al artículo aquí abajo",
+    texto_centrado(ImageDraw.Draw(lienzo), top + alto + 70, "Gracias, Charlie",
                    g.fuente(40, "Bold"), BLANCO, w=w)
     pie(ImageDraw.Draw(lienzo), 0, 0, w, h)
     guardar(lienzo.convert("RGB"), RAIZ / "historias", "la-ola.png")
