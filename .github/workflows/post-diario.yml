@@ -2,7 +2,8 @@
 # 10:00 de Canarias. GitHub lanza las tareas programadas en hora UTC y a veces
 # con unos minutos de retraso: hay una para invierno (9:55 UTC) y otra para
 # verano (8:55 UTC), y cada día solo publica la que toca según el horario de
-# Canarias (aunque GitHub la lance tarde).
+# Canarias (aunque GitHub la lance tarde). Si la lanza fuera de 9:00-13:00 de
+# Canarias, ese día no publica (mejor sin post que de madrugada).
 # Corre en macOS por las letras de Apple que usa la imagen.
 # Secreto necesario: META_TOKEN (ver store/redes/publicar_diario.py).
 name: Post diario
@@ -31,7 +32,13 @@ jobs:
             "|"*|"55 9 * * *|+0000"|"55 8 * * *|+0100") TOCA=si ;;
             *) TOCA=no ;;
           esac
-          if [ "$TOCA" = no ]; then
+          # GitHub a veces la lanza con horas de retraso (el 30/11 a las 23:00):
+          # fuera de 9:00-13:00 de Canarias no se publica ese día.
+          HORA=$(date +%H)
+          if [ "$TOCA" = si ] && [ -n "${{ github.event.schedule }}" ] && { [ "$HORA" -lt 9 ] || [ "$HORA" -ge 13 ]; }; then
+            echo "GitHub la ha lanzado a las $(date +%H:%M) de Canarias, fuera de hora: hoy no se publica."
+            echo "toca=no" >> "$GITHUB_OUTPUT"
+          elif [ "$TOCA" = no ]; then
             echo "Hoy publica la otra tarea (Canarias está en $(date +%Z))."
             echo "toca=no" >> "$GITHUB_OUTPUT"
           else
