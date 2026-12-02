@@ -198,7 +198,46 @@ def destacados():
         guardar(lienzo.convert("RGB"), c, f"{nombre}.png")
 
 
+def historia_la_ola():
+    """Historia del 02/12/2026: mención en la newsletter La Ola (serie 28).
+
+    Solo el titular del artículo, entre comillas y con la fuente. El enlace
+    al artículo se pone en Instagram con la pegatina de enlace, en el hueco
+    que queda sobre el móvil.
+    """
+    w, h = 1080, 1920
+    lienzo = g.fondo(w, h)
+    d = ImageDraw.Draw(lienzo)
+    y = texto_centrado(d, 230, "Salimos en La Ola", g.fuente(96, "Bold"), BLANCO, w=w)
+    y = texto_centrado(d, y + 10, "la newsletter de marketing y redes desde Canarias",
+                       g.fuente(42, "Medium"), SUAVE, w=w, interlinea=1.3)
+    # Tarjeta con el titular
+    f_cita = g.fuente(56, "Bold")
+    lineas = g.envolver("«Gasolineras de Canarias, una app “amiga para tu bolsillo”»", f_cita, w - 2 * 170, d)
+    alto = len(lineas) * round(56 * 1.2) + 150
+    top = y + 60
+    d.rounded_rectangle((110, top, w - 110, top + alto), 40, fill=BLANCO)
+    yy = top + 50
+    for linea in lineas:
+        d.text(((w - d.textlength(linea, font=f_cita)) / 2, yy), linea, font=f_cita, fill=g.AZUL_OSCURO)
+        yy += round(56 * 1.2)
+    fuente = "La Ola · 17 de noviembre"
+    f_f = g.fuente(36, "Medium")
+    d.text(((w - d.textlength(fuente, font=f_f)) / 2, yy + 20), fuente, font=f_f, fill=g.AZUL)
+    tel = g.movil(Image.open(PANTALLAS / "01-lista.png"), 620)
+    tx, ty = (w - tel.width) // 2, top + alto + 230
+    lienzo.alpha_composite(g.sombra(tel, 20, 30), (tx - 60, ty - 60))
+    lienzo.alpha_composite(tel, (tx, ty))
+    texto_centrado(ImageDraw.Draw(lienzo), top + alto + 70, "Gracias, Charlie. Enlace al artículo aquí abajo",
+                   g.fuente(40, "Bold"), BLANCO, w=w)
+    pie(ImageDraw.Draw(lienzo), 0, 0, w, h)
+    guardar(lienzo.convert("RGB"), RAIZ / "historias", "la-ola.png")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["la-ola"]:
+        historia_la_ola()
+        raise SystemExit
     como_funciona()
     sin_anuncios()
     historias()

@@ -191,6 +191,28 @@
             font-weight: 700;
         }
 
+        .press {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+
+        .press a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .press a:hover {
+            text-decoration: underline;
+        }
+
+        .press span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
         footer {
             text-align: center;
             color: var(--muted);
@@ -258,6 +280,16 @@
                 <li>Buscar por nombre, marca o municipio, y verlas en lista o en el mapa.</li>
                 <li>Guardar tus gasolineras favoritas y recibir un aviso cuando bajen de precio.</li>
                 <li>Encontrar puntos de recarga para coches eléctricos y ver si están libres ahora.</li>
+            </ul>
+        </section>
+
+        <section class="card" aria-labelledby="prensa">
+            <h2 id="prensa">Han hablado de GasoCan</h2>
+            <ul class="press">
+                <li>
+                    <a href="https://laola.substack.com/p/la-ola-brief-and-fresh-serie-28">«Gasolineras de Canarias, una app "amiga para tu bolsillo"»</a>
+                    <span>La Ola, newsletter de marketing y redes desde Canarias · 17 de noviembre de 2026</span>
+                </li>
             </ul>
         </section>
     </main>
