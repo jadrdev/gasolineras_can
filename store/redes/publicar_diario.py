@@ -11,6 +11,8 @@ Manager, sin caducidad) o uno de la página. La página y la cuenta de
 Instagram se sacan del propio token.
 
 --prueba comprueba el token, la página y la cuenta de Instagram sin publicar.
+--comprobar solo mira si ya hay post de hoy en Instagram (la tarea lo usa antes
+de generar la imagen; escribe publicado=si|no en GITHUB_OUTPUT).
 
 Instagram no sube archivos: pide una dirección pública de la imagen. Se usa
 la de la foto recién publicada en Facebook.
@@ -105,6 +107,15 @@ def main():
     if not token:
         raise SystemExit("Falta META_TOKEN.")
     id_pagina, token_pagina, id_ig = pagina_e_instagram(token)
+    if "--comprobar" in sys.argv:
+        # Para la tarea de GitHub: decide si hace falta generar la imagen.
+        hecho = ya_publicado_hoy(id_ig, token_pagina)
+        print("Hoy ya está publicado." if hecho else "Hoy aún no está publicado.")
+        salida = os.environ.get("GITHUB_OUTPUT")
+        if salida:
+            with open(salida, "a") as f:
+                f.write(f"publicado={'si' if hecho else 'no'}\n")
+        return
     if prueba:
         print("Prueba: todo en orden, no se ha publicado nada.")
         return

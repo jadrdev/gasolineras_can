@@ -1,17 +1,22 @@
-# Post diario «La gasolina más barata hoy» en Facebook e Instagram, hacia las
-# 10:00 de Canarias. GitHub lanza las tareas programadas en hora UTC y a veces
-# con unos minutos de retraso: hay una para invierno (9:55 UTC) y otra para
-# verano (8:55 UTC), y cada día solo publica la que toca según el horario de
-# Canarias (aunque GitHub la lance tarde). Si la lanza fuera de 9:00-13:00 de
-# Canarias, ese día no publica (mejor sin post que de madrugada).
+# Post diario «La gasolina más barata hoy» en Facebook e Instagram, por la
+# mañana en Canarias.
+#
+# GitHub lanza las tareas programadas cuando puede: a veces con horas de
+# retraso y a veces ni las lanza. Por eso hay varios intentos cada media hora
+# (en hora UTC, que cubre de 9:00 a 12:00 de Canarias en invierno y en
+# verano). Cada intento:
+#   1. solo sigue si son entre las 9:00 y las 13:00 de Canarias;
+#   2. mira en Instagram si ya hay post de hoy y, si lo hay, no hace nada;
+#   3. si no, genera la imagen y publica. El primero que llega publica.
+# Lanzada a mano (Actions → Post diario → Run workflow) no mira la hora, pero
+# tampoco repite si ya hay post de hoy. Con «prueba» solo comprueba el token.
 # Corre en macOS por las letras de Apple que usa la imagen.
 # Secreto necesario: META_TOKEN (ver store/redes/publicar_diario.py).
 name: Post diario
 
 on:
   schedule:
-    - cron: "55 8 * * *"
-    - cron: "55 9 * * *"
+    - cron: "7,37 8-11 * * *"
   workflow_dispatch:
     inputs:
       prueba:
@@ -25,39 +30,36 @@ jobs:
     env:
       TZ: Atlantic/Canary
     steps:
-      - name: ¿Toca hoy a esta hora?
+      - name: ¿Es buena hora?
         id: hora
         run: |
-          case "${{ github.event.schedule }}|$(date +%z)" in
-            "|"*|"55 9 * * *|+0000"|"55 8 * * *|+0100") TOCA=si ;;
-            *) TOCA=no ;;
-          esac
-          # GitHub a veces la lanza con horas de retraso (el 30/11 a las 23:00):
-          # fuera de 9:00-13:00 de Canarias no se publica ese día.
           HORA=$(date +%H)
-          if [ "$TOCA" = si ] && [ -n "${{ github.event.schedule }}" ] && { [ "$HORA" -lt 9 ] || [ "$HORA" -ge 13 ]; }; then
-            echo "GitHub la ha lanzado a las $(date +%H:%M) de Canarias, fuera de hora: hoy no se publica."
-            echo "toca=no" >> "$GITHUB_OUTPUT"
-          elif [ "$TOCA" = no ]; then
-            echo "Hoy publica la otra tarea (Canarias está en $(date +%Z))."
+          if [ -n "${{ github.event.schedule }}" ] && { [ "$HORA" -lt 9 ] || [ "$HORA" -ge 13 ]; }; then
+            echo "Son las $(date +%H:%M) en Canarias, fuera de 9:00-13:00: este intento no publica."
             echo "toca=no" >> "$GITHUB_OUTPUT"
           else
             echo "toca=si" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
         if: steps.hora.outputs.toca == 'si'
+      - name: ¿Ya hay post de hoy?
+        id: hecho
+        if: steps.hora.outputs.toca == 'si' && !inputs.prueba
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: python3 store/redes/publicar_diario.py . --comprobar
       - name: Generar imagen y texto
-        if: steps.hora.outputs.toca == 'si'
+        if: steps.hora.outputs.toca == 'si' && steps.hecho.outputs.publicado != 'si'
         run: |
           python3 -m pip install --quiet --break-system-packages pillow
           echo "CARPETA=$(python3 store/redes/generar_diario.py)" >> "$GITHUB_ENV"
       - name: Publicar
-        if: steps.hora.outputs.toca == 'si'
+        if: steps.hora.outputs.toca == 'si' && steps.hecho.outputs.publicado != 'si'
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
         run: python3 store/redes/publicar_diario.py "$CARPETA" ${{ inputs.prueba && '--prueba' || '' }}
       - uses: actions/upload-artifact@v4
-        if: steps.hora.outputs.toca == 'si'
+        if: steps.hora.outputs.toca == 'si' && steps.hecho.outputs.publicado != 'si'
         with:
           name: post-diario
           path: ${{ env.CARPETA }}
