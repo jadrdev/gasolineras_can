@@ -34,5 +34,5 @@ Nombre, subtítulo, palabras clave y capturas: los mismos de la 1.0.10 (`store/t
 
 ## Estado
 
-- **App Store:** build 28 (1.0.11) subida a App Store Connect el 4/12 con `xcodebuild -exportArchive` (destination upload). Falta crear la versión 1.0.11, poner novedades y enviarla a revisión.
-- **Google Play:** borrador de versión de Producción creado el 4/12; falta subir el AAB (62 MB, a mano: Chrome solo adjunta hasta 10 MB), poner las notas y enviarlo a revisión.
+- **App Store:** build 28 subida el 4/12 con `xcodebuild -exportArchive` (destination upload). Versión 1.0.11 creada con la build 28, novedades en es/en-GB/de y la nota para revisión actualizada («WHAT'S NEW IN 1.0.11: no visible changes»). Guardada, **sin enviar a revisión**.
+- **Google Play:** AAB 1.0.11 (28) en un borrador de Producción con notas en es-ES/en-GB/de-DE. Guardado («Ya se puede publicar»), **sin enviar a revisión**. Mantiene los 12.706 teléfonos compatibles de la 1.0.10.
