@@ -34,5 +34,5 @@ Nombre, subtítulo, palabras clave y capturas: los mismos de la 1.0.10 (`store/t
 
 ## Estado
 
-- **Google Play:** pendiente de subir el AAB.
-- **App Store:** pendiente de subir la IPA.
+- **App Store:** build 28 (1.0.11) subida a App Store Connect el 4/12 con `xcodebuild -exportArchive` (destination upload). Falta crear la versión 1.0.11, poner novedades y enviarla a revisión.
+- **Google Play:** borrador de versión de Producción creado el 4/12; falta subir el AAB (62 MB, a mano: Chrome solo adjunta hasta 10 MB), poner las notas y enviarlo a revisión.
