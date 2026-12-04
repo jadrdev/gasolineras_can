@@ -110,4 +110,13 @@ flutter {
 dependencies {
     // Core library desugaring for flutter_local_notifications (v2.1.4+ required)
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+
+    // shared_preferences_android brings DataStore 1.2.x, whose
+    // libdatastore_shared_counter.so was built with NDK r20: Play Console
+    // flags it as unsafe on 16 KB page devices. 1.3.0 is built with NDK r27.
+    constraints {
+        implementation("androidx.datastore:datastore-core-android:1.3.0") {
+            because("16 KB page size support (Play Console warning)")
+        }
+    }
 }
