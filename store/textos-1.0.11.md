@@ -34,5 +34,7 @@ Nombre, subtítulo, palabras clave y capturas: los mismos de la 1.0.10 (`store/t
 
 ## Estado
 
-- **App Store:** build 28 subida el 4/12 con `xcodebuild -exportArchive` (destination upload). Versión 1.0.11 creada con la build 28, novedades en es/en-GB/de y la nota para revisión actualizada («WHAT'S NEW IN 1.0.11: no visible changes»). **Enviada a revisión el 4/12.**
-- **Google Play:** AAB 1.0.11 (28) en un borrador de Producción con notas en es-ES/en-GB/de-DE. **Enviada a revisión el 4/12** (lanzamiento completo). Mantiene los 12.706 teléfonos compatibles de la 1.0.10.
+- **App Store:** build 28 subida el 4/12 con `xcodebuild -exportArchive` (destination upload). Versión 1.0.11 creada con la build 28, novedades en es/en-GB/de y la nota para revisión actualizada («WHAT'S NEW IN 1.0.11: no visible changes»). Enviada a revisión el 4/12, **publicada**.
+- **Google Play:** AAB 1.0.11 (28) en un borrador de Producción con notas en es-ES/en-GB/de-DE. Enviada a revisión el 4/12, **publicada el 4/12** (lanzamiento completo al 100 %). Mantiene los 12.706 teléfonos compatibles de la 1.0.10.
+
+El 5/12 el panel de Play Console aún muestra la notificación de 16 kB, pero es la del 17/11 (anterior a esta versión). Si en unos días aparece una nueva, revisarla.
