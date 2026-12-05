@@ -39,6 +39,20 @@ fi
 SQL_FILE="$(mktemp)"
 trap 'rm -f "$SQL_FILE"' EXIT
 
+# La terminal de Claude marca la sesión como agente y entonces la CLI no pide
+# confirmación: no cambia nada pero sale con 0. --agent no hace que pregunte,
+# y después se comprueba en la base que el cambio está hecho.
+consulta() {
+  supabase db query --agent no --remote="$PROJECT_REF" -f "$1"
+}
+comprobar() {  # $1: consulta que devuelve filas si todo está bien; $2: qué falta
+  if ! supabase db query --read-only --remote="$PROJECT_REF" "$1" 2>/dev/null \
+      | tr -d ' \n' | grep -q '"rows":\[{'; then
+    echo "No se ha guardado $2 en Supabase." >&2
+    exit 1
+  fi
+}
+
 echo "2/3 Guardando el token en el Vault (te pedirá confirmar)…"
 cat >"$SQL_FILE" <<SQL
 do \$\$
@@ -53,9 +67,11 @@ begin
 end
 \$\$;
 SQL
-supabase db query --remote="$PROJECT_REF" -f "$SQL_FILE"
+consulta "$SQL_FILE"
+comprobar "select 1 from vault.secrets where name = 'github_post_diario_token'" "el token"
 
 echo "3/3 Programando el cron post-diario (te pedirá confirmar)…"
-supabase db query --remote="$PROJECT_REF" -f supabase/post_diario.sql
+consulta supabase/post_diario.sql
+comprobar "select 1 from cron.job where jobname = 'post-diario'" "el cron post-diario"
 
 echo "Listo: Supabase lanzará «Post diario» a las 9:07 y a las 10:07 UTC."
