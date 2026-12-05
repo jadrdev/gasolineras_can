@@ -46,8 +46,8 @@ consulta() {
   supabase db query --agent no --remote="$PROJECT_REF" -f "$1"
 }
 comprobar() {  # $1: consulta que devuelve filas si todo está bien; $2: qué falta
-  if ! supabase db query --read-only --remote="$PROJECT_REF" "$1" 2>/dev/null \
-      | tr -d ' \n' | grep -q '"rows":\[{'; then
+  if ! supabase db query --agent no --read-only -o json --remote="$PROJECT_REF" "$1" 2>/dev/null \
+      | tr -d ' \n' | grep -q '\[{'; then
     echo "No se ha guardado $2 en Supabase." >&2
     exit 1
   fi
