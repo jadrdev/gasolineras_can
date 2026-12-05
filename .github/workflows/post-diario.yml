@@ -1,22 +1,20 @@
 # Post diario «La gasolina más barata hoy» en Facebook e Instagram, por la
 # mañana en Canarias.
 #
-# GitHub lanza las tareas programadas cuando puede: a veces con horas de
-# retraso y a veces ni las lanza. Por eso hay varios intentos cada media hora
-# (en hora UTC, que cubre de 9:00 a 12:00 de Canarias en invierno y en
-# verano). Cada intento:
-#   1. solo sigue si son entre las 9:00 y las 13:00 de Canarias;
-#   2. mira en Instagram si ya hay post de hoy y, si lo hay, no hace nada;
-#   3. si no, genera la imagen y publica. El primero que llega publica.
-# Lanzada a mano (Actions → Post diario → Run workflow) no mira la hora, pero
-# tampoco repite si ya hay post de hoy. Con «prueba» solo comprueba el token.
+# Lo lanza cada mañana un cron de Supabase (supabase/post_diario.sql) a las
+# 9:07 y a las 10:07 UTC, con prueba=false. Antes se usaba el programador de
+# GitHub, pero en diciembre de 2026 lanzaba 1 o 2 de 8 intentos al día, casi
+# siempre fuera de hora, y la mayoría de días no salía el post.
+#
+# Cada ejecución mira en Instagram si ya hay post de hoy y, si lo hay, no hace
+# nada; si no, genera la imagen y publica. Así el segundo intento solo publica
+# si el primero falló. Lanzada a mano (Actions → Post diario → Run workflow)
+# hace lo mismo; con «prueba» solo comprueba el token.
 # Corre en macOS por las letras de Apple que usa la imagen.
 # Secreto necesario: META_TOKEN (ver store/redes/publicar_diario.py).
 name: Post diario
 
 on:
-  schedule:
-    - cron: "7,37 8-11 * * *"
   workflow_dispatch:
     inputs:
       prueba:
