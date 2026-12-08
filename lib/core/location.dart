@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../l10n/l10n.dart';
@@ -35,6 +36,12 @@ class _LocationCache {
 }
 
 final _locationCache = _LocationCache();
+
+/// Android solo tiene permiso de ubicación aproximada (ver AndroidManifest),
+/// así que allí se pide precisión baja; en iOS se mantiene la alta.
+final _accuracy = defaultTargetPlatform == TargetPlatform.android
+    ? LocationAccuracy.low
+    : LocationAccuracy.high;
 
 /// Obtiene la posición actual, usando caché si está disponible y es reciente
 /// [forceRefresh] fuerza una actualización ignorando el caché
@@ -81,8 +88,8 @@ Future<Position> determinePosition({bool forceRefresh = false}) async {
 
   try {
     final position = await Geolocator.getCurrentPosition(
-      locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.high,
+      locationSettings: LocationSettings(
+        accuracy: _accuracy,
         timeLimit: Duration(seconds: 15),
       ),
     );
@@ -103,8 +110,8 @@ Future<Position> determinePosition({bool forceRefresh = false}) async {
 void _updateCacheInBackground() async {
   try {
     final position = await Geolocator.getCurrentPosition(
-      locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.high,
+      locationSettings: LocationSettings(
+        accuracy: _accuracy,
         timeLimit: Duration(seconds: 10),
       ),
     );

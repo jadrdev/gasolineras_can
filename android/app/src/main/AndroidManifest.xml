@@ -2,7 +2,9 @@
     <!-- Internet permission required for API calls -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <!-- Solo ubicación aproximada: para listar gasolineras en 16 km basta, y
+         Google Play exige justificar ACCESS_FINE_LOCATION desde el 27/01/2027
+         (política «Minimum Scope Location»). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
 
     <application

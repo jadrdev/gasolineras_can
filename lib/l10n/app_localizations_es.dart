@@ -334,7 +334,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String stationStraightLineKm(String km) {
-    return '$km km en línea recta';
+    return '$km km aprox. en línea recta';
   }
 
   @override

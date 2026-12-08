@@ -94,7 +94,7 @@
   "stationClearSearchAll": "Suche löschen und alle Kanaren anzeigen",
   "stationRetry": "Erneut versuchen",
   "stationUnknownDate": "unbekanntes Datum",
-  "stationStraightLineKm": "{km} km Luftlinie",
+  "stationStraightLineKm": "Ca. {km} km Luftlinie",
   "stationUpdatedAt": "Aktualisiert · {date}",
   "stationStalePriceAt": "Preis nicht aktuell · {date}",
   "stationLoadError": "Tankstellen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",

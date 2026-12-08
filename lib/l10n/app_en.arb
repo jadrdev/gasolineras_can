@@ -94,7 +94,7 @@
   "stationClearSearchAll": "Clear search and show all Canary Islands",
   "stationRetry": "Try again",
   "stationUnknownDate": "unknown date",
-  "stationStraightLineKm": "{km} km in a straight line",
+  "stationStraightLineKm": "About {km} km in a straight line",
   "stationUpdatedAt": "Updated · {date}",
   "stationStalePriceAt": "Price not updated recently · {date}",
   "stationLoadError": "Couldn't load petrol stations. Check your connection and try again.",

@@ -667,7 +667,7 @@ abstract class AppLocalizations {
   /// No description provided for @stationStraightLineKm.
   ///
   /// In es, this message translates to:
-  /// **'{km} km en línea recta'**
+  /// **'{km} km aprox. en línea recta'**
   String stationStraightLineKm(String km);
 
   /// No description provided for @stationUpdatedAt.
