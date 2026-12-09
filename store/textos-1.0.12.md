@@ -37,5 +37,5 @@ En Play Console, después de publicarla, revisar en Contenido de la aplicación 
 
 ## Estado
 
-- **Google Play:** AAB 1.0.12 (29) en un borrador de Producción con notas en es-ES/en-GB/de-DE, guardado el 9/12 («Ya se puede publicar», sin perder dispositivos). **Sin enviar a revisión.**
-- **App Store:** build 29 subida el 9/12 con `xcodebuild -exportArchive`. Falta crear la versión 1.0.12, poner novedades y la nota para revisión, y enviarla.
+- **App Store:** build 29 subida el 9/12 con `xcodebuild -exportArchive`. Versión 1.0.12 con la build 29, novedades en es/en-GB/de y nota para revisión («WHAT'S NEW IN 1.0.12: the distance now says it is approximate…»). **Enviada a revisión el 9/12.**
+- **Google Play:** AAB 1.0.12 (29) en Producción con notas en es-ES/en-GB/de-DE, sin perder dispositivos (12.692 teléfonos). **Enviada a revisión el 9/12** (lanzamiento completo).
