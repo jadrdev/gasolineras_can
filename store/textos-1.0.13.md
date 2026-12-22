@@ -32,5 +32,6 @@ Nombre, subtítulo, palabras clave y capturas: los mismos de la 1.0.10 (`store/t
 
 ## Estado
 
-- **App Store:** pendiente.
-- **Google Play:** pendiente.
+- **App Store:** build 30 subida el 22/12 con `xcodebuild -exportArchive`. Versión 1.0.13 con la build 30, novedades en es/en-GB/de y nota para revisión («WHAT'S NEW IN 1.0.13: optional sign-in with Google…»). Privacidad de la app: añadido «Nombre» (funcionalidad, vinculado, sin seguimiento). **Enviada a revisión el 22/12**, publicación automática.
+- **Google Play:** AAB 30 (1.0.13) en Producción al 100 %, notas en es-ES/en-GB/de-DE. Seguridad de los datos: añadidos «Nombre» (opcional, gestión de cuentas) y OAuth como método de creación de cuentas. **Enviada a revisión el 22/12.**
+- **Sin probar:** eliminar una cuenta creada con Google y el login con Google en Android con la firma de Play.
