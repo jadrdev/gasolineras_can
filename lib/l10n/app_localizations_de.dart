@@ -92,6 +92,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get authIniciarSesionApple => 'Mit Apple anmelden';
 
   @override
+  String get authContinuarGoogle => 'Weiter mit Google';
+
+  @override
   String get authCerrarSesion => 'Abmelden';
 
   @override
@@ -220,6 +223,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String authErrorAppleDetalle(String detalle) {
     return 'Anmeldung mit Apple fehlgeschlagen: $detalle';
+  }
+
+  @override
+  String get authGoogleSinIdentidad => 'Google hat keine Identität übermittelt';
+
+  @override
+  String get authErrorGoogle => 'Anmeldung mit Google fehlgeschlagen';
+
+  @override
+  String authErrorGoogleDetalle(String detalle) {
+    return 'Anmeldung mit Google fehlgeschlagen: $detalle';
   }
 
   @override

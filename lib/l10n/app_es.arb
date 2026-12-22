@@ -26,6 +26,7 @@
   "authRegistrate": "Regístrate",
   "authO": "o",
   "authIniciarSesionApple": "Iniciar sesión con Apple",
+  "authContinuarGoogle": "Continuar con Google",
   "authCerrarSesion": "Cerrar sesión",
   "authCerrarSesionPregunta": "¿Estás seguro de que deseas cerrar sesión?",
   "authCancelar": "Cancelar",
@@ -67,6 +68,16 @@
   "authErrorApple": "No se pudo iniciar sesión con Apple",
   "authErrorAppleDetalle": "No se pudo iniciar sesión con Apple: {detalle}",
   "@authErrorAppleDetalle": {
+    "placeholders": {
+      "detalle": {
+        "type": "String"
+      }
+    }
+  },
+  "authGoogleSinIdentidad": "Google no devolvió la identidad",
+  "authErrorGoogle": "No se pudo iniciar sesión con Google",
+  "authErrorGoogleDetalle": "No se pudo iniciar sesión con Google: {detalle}",
+  "@authErrorGoogleDetalle": {
     "placeholders": {
       "detalle": {
         "type": "String"

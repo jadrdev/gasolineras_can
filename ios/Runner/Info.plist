@@ -40,6 +40,15 @@
 				<string>gasocan</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<!-- Iniciar sesión con Google: ID del cliente iOS al revés. -->
+				<string>com.googleusercontent.apps.786696478134-nval1ou8fqfmj68980u21o1lpdisqgtu</string>
+			</array>
+		</dict>
 	</array>
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>

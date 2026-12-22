@@ -1,4 +1,4 @@
-import 'apple_sign_in_section.dart';
+import 'social_sign_in_section.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -255,7 +255,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                             ),
                           ),
-                          const AppleSignInSection(),
+                          const SocialSignInSection(),
                           const SizedBox(height: 16),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -526,7 +526,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       ),
                               ),
                             ),
-                            AppleSignInSection(enabled: !isLoading),
+                            SocialSignInSection(enabled: !isLoading),
                             if (errorMessage != null) ...[
                               const SizedBox(height: 16),
                               Container(

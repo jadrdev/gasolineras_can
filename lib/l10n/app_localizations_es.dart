@@ -91,6 +91,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get authIniciarSesionApple => 'Iniciar sesión con Apple';
 
   @override
+  String get authContinuarGoogle => 'Continuar con Google';
+
+  @override
   String get authCerrarSesion => 'Cerrar sesión';
 
   @override
@@ -219,6 +222,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String authErrorAppleDetalle(String detalle) {
     return 'No se pudo iniciar sesión con Apple: $detalle';
+  }
+
+  @override
+  String get authGoogleSinIdentidad => 'Google no devolvió la identidad';
+
+  @override
+  String get authErrorGoogle => 'No se pudo iniciar sesión con Google';
+
+  @override
+  String authErrorGoogleDetalle(String detalle) {
+    return 'No se pudo iniciar sesión con Google: $detalle';
   }
 
   @override

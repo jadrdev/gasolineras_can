@@ -5,7 +5,9 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:equatable/equatable.dart';
+import '../../core/config.dart';
 import '../../core/notifications/push_service.dart';
 import '../../l10n/l10n.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -96,6 +98,74 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
+  // GOOGLE (iOS y Android): google_sign_in da un idToken emitido para el
+  // cliente web (serverClientId) y Supabase crea o recupera la cuenta. En iOS
+  // el SDK de Google no deja fijar el nonce, por eso en Supabase está activado
+  // «Skip nonce checks» para Google.
+  static Future<void>? _googleListo;
+
+  /// GoogleSignIn.initialize solo puede llamarse una vez por proceso.
+  Future<void> _iniciarGoogle() {
+    return _googleListo ??= GoogleSignIn.instance.initialize(
+      clientId: defaultTargetPlatform == TargetPlatform.iOS
+          ? AppConfig.googleIosClientId
+          : null,
+      serverClientId: AppConfig.googleWebClientId,
+    );
+  }
+
+  Future<void> signInWithGoogle() async {
+    try {
+      add(AuthLoadingEvent());
+      await _iniciarGoogle();
+      final cuenta = await GoogleSignIn.instance.authenticate();
+      final idToken = cuenta.authentication.idToken;
+      if (idToken == null) {
+        throw AuthException(l10nSistema.authGoogleSinIdentidad);
+      }
+      await _supabase.auth.signInWithIdToken(
+        provider: OAuthProvider.google,
+        idToken: idToken,
+      );
+    } on GoogleSignInException catch (e) {
+      // Cerrar el selector de cuentas no es un error.
+      if (e.code == GoogleSignInExceptionCode.canceled ||
+          e.code == GoogleSignInExceptionCode.interrupted) {
+        add(AuthLoggedOut());
+      } else {
+        debugPrint('⚠️ Google Sign-In: ${e.code} ${e.description}');
+        add(AuthErrorEvent(l10nSistema.authErrorGoogle));
+      }
+    } on AuthException catch (e) {
+      add(AuthErrorEvent(l10nSistema.authErrorGoogleDetalle(e.message)));
+    } catch (e) {
+      debugPrint('⚠️ Google Sign-In: $e');
+      add(AuthErrorEvent(l10nSistema.authErrorGoogle));
+    }
+  }
+
+  bool get _entroConGoogle {
+    final providers =
+        (_supabase.auth.currentUser?.appMetadata['providers'] as List?) ?? [];
+    return providers.contains('google');
+  }
+
+  /// Al cerrar sesión se olvida la cuenta de Google elegida, para que la
+  /// próxima vez se pueda escoger otra. Si falla, no impide cerrar sesión.
+  Future<void> _cerrarGoogle({required bool retirarPermiso}) async {
+    if (!_entroConGoogle || kIsWeb) return;
+    try {
+      await _iniciarGoogle();
+      if (retirarPermiso) {
+        await GoogleSignIn.instance.disconnect();
+      } else {
+        await GoogleSignIn.instance.signOut();
+      }
+    } catch (e) {
+      debugPrint('⚠️ No se pudo cerrar la sesión de Google: $e');
+    }
+  }
+
   /// Si la cuenta entró con Apple, Apple pide retirar el permiso al
   /// eliminarla. Se pide un código nuevo (Face ID) y la función apple-revoke
   /// lo canjea y lo revoca. Si el usuario cancela, no se borra nada; si falla
@@ -158,6 +228,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   Future<void> logout() async {
     // Antes de cerrar sesión: después ya no hay usuario para quitar el token.
     await PushService.unregister();
+    await _cerrarGoogle(retirarPermiso: false);
     await _supabase.auth.signOut();
   }
 
@@ -165,6 +236,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   // borra favoritos, perfil y el usuario de auth. Lanza si el servidor falla.
   Future<void> deleteAccount() async {
     await _revokeAppleIfNeeded();
+    // Antes del borrado: después ya no hay usuario para saber el proveedor.
+    await _cerrarGoogle(retirarPermiso: true);
     await _supabase.rpc('delete_my_account');
     // Los tokens se borran en cascada; aquí solo se invalida el del móvil.
     await PushService.unregister();

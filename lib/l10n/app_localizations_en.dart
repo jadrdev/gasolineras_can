@@ -90,6 +90,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authIniciarSesionApple => 'Sign in with Apple';
 
   @override
+  String get authContinuarGoogle => 'Continue with Google';
+
+  @override
   String get authCerrarSesion => 'Sign out';
 
   @override
@@ -215,6 +218,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String authErrorAppleDetalle(String detalle) {
     return 'Couldn\'t sign in with Apple: $detalle';
+  }
+
+  @override
+  String get authGoogleSinIdentidad => 'Google didn\'t return your identity';
+
+  @override
+  String get authErrorGoogle => 'Couldn\'t sign in with Google';
+
+  @override
+  String authErrorGoogleDetalle(String detalle) {
+    return 'Couldn\'t sign in with Google: $detalle';
   }
 
   @override

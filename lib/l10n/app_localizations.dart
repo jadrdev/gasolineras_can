@@ -256,6 +256,12 @@ abstract class AppLocalizations {
   /// **'Iniciar sesión con Apple'**
   String get authIniciarSesionApple;
 
+  /// No description provided for @authContinuarGoogle.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar con Google'**
+  String get authContinuarGoogle;
+
   /// No description provided for @authCerrarSesion.
   ///
   /// In es, this message translates to:
@@ -495,6 +501,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No se pudo iniciar sesión con Apple: {detalle}'**
   String authErrorAppleDetalle(String detalle);
+
+  /// No description provided for @authGoogleSinIdentidad.
+  ///
+  /// In es, this message translates to:
+  /// **'Google no devolvió la identidad'**
+  String get authGoogleSinIdentidad;
+
+  /// No description provided for @authErrorGoogle.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo iniciar sesión con Google'**
+  String get authErrorGoogle;
+
+  /// No description provided for @authErrorGoogleDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo iniciar sesión con Google: {detalle}'**
+  String authErrorGoogleDetalle(String detalle);
 
   /// No description provided for @authErrorEmailConfirmacion.
   ///
