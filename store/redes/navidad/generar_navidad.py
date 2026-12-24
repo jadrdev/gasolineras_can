@@ -94,8 +94,11 @@ def luces(lienzo):
         d.ellipse((x - 5 * E, y + 12 * E, x - 1 * E, y + 20 * E), fill=(255, 255, 255))
 
 
-def surtidor(alto):
-    """El surtidor del icono de la app, recortado, con gorro de Papá Noel."""
+def surtidor(alto, pantalla=None):
+    """El surtidor del icono de la app, recortado, con gorro de Papá Noel.
+
+    Con «pantalla» lleva ese texto iluminado en la ventanilla y va sin gorro.
+    """
     icono = Image.open(g.ICONO).convert("RGB")
     lado = icono.width
     k = alto / (691 / 1254 * lado)
@@ -110,6 +113,18 @@ def surtidor(alto):
 
     def p(x, y):
         return (x - 240) * u, (y - 276) * u + margen
+
+    if pantalla:
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((*p(380, 345), *p(742, 545)), 44 * u, fill=(3, 20, 58))
+        img.paste(BLANCO + (255,), (0, margen), alfa)
+        f = g.fuente(round(130 * u), "Bold")
+        x, y = p(561, 445)
+        brillo = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(brillo).text((x, y), pantalla, font=f, fill=(255, 190, 60, 200), anchor="mm")
+        img.alpha_composite(brillo.filter(ImageFilter.GaussianBlur(9 * u)))
+        ImageDraw.Draw(img).text((x, y), pantalla, font=f, fill=(255, 216, 110), anchor="mm")
+        return img
 
     d = ImageDraw.Draw(img)
     gorro = [p(322, 300), *curva(p(322, 300), p(350, 170), p(470, 70), p(610, 78)),
