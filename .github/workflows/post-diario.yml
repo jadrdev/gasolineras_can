@@ -10,7 +10,9 @@
 # nada; si no, genera la imagen y publica. Así el segundo intento solo publica
 # si el primero falló. Lanzada a mano (Actions → Post diario → Run workflow)
 # hace lo mismo; con «prueba» solo comprueba el token.
-# Corre en macOS por las letras de Apple que usa la imagen.
+# Corre en Linux: en macOS GitHub no encontraba máquina libre y cancelaba el
+# trabajo sin empezarlo (días 23 y 24 de diciembre de 2026, sin post). Sin las
+# letras de Apple, la imagen usa Roboto (store/fuentes).
 # Secreto necesario: META_TOKEN (ver store/redes/publicar_diario.py).
 name: Post diario
 
@@ -24,7 +26,7 @@ on:
 
 jobs:
   publicar:
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     env:
       TZ: Atlantic/Canary
     steps:

@@ -17,6 +17,10 @@ RAIZ = Path(__file__).resolve().parent
 ICONO = RAIZ.parent / "assets" / "icon" / "app_icon.png"
 SALIDA = RAIZ / "marketing"
 FUENTE = "/System/Library/Fonts/SFNS.ttf"
+# Donde no hay letras de Apple (la tarea de GitHub corre en Linux) se usa Roboto
+# (licencia OFL, store/fuentes/OFL.txt).
+ROBOTO = RAIZ / "fuentes" / "Roboto.ttf"
+PESOS = {"Regular": 400, "Medium": 500, "Semibold": 600, "Bold": 700}
 EMOJI = "/System/Library/Fonts/Apple Color Emoji.ttc"
 
 AZUL = (8, 123, 232)
@@ -91,8 +95,12 @@ SALIDAS = {
 
 
 def fuente(tam, peso="Bold"):
-    f = ImageFont.truetype(FUENTE, tam)
-    f.set_variation_by_name(peso)
+    if Path(FUENTE).exists():
+        f = ImageFont.truetype(FUENTE, tam)
+        f.set_variation_by_name(peso)
+    else:
+        f = ImageFont.truetype(str(ROBOTO), tam)
+        f.set_variation_by_axes([PESOS[peso], 100])  # peso y anchura
     return f
 
 

@@ -127,7 +127,6 @@ def imagen(mejores, hoy, w, h):
     f_isla = g.fuente(40, "Bold")
     f_comb = g.fuente(26, "Medium")
     f_precio = g.fuente(44, "Bold")
-    f_sitio = g.fuente(25, "Regular")
     f_pie = g.fuente(30, "Medium")
 
     alto_extra = (h - 1350) // 2  # la historia es más alta: centra el bloque
@@ -154,10 +153,11 @@ def imagen(mejores, hoy, w, h):
             if info:
                 d.text((cx, y + 34), euros(info["precio"]), font=f_precio, fill=g.AZUL_OSCURO)
                 sitio = info["municipio"]
-                while d.textlength(sitio, font=f_sitio) > 300 and len(sitio) > 4:
-                    sitio = sitio[:-2]
-                if sitio != info["municipio"]:
-                    sitio = sitio.rstrip() + "…"
+                # Los municipios largos van algo más pequeños para que quepan enteros.
+                for tam in range(25, 17, -1):
+                    f_sitio = g.fuente(tam, "Regular")
+                    if d.textlength(sitio, font=f_sitio) <= 285:
+                        break
                 d.text((cx, y + 80), sitio, font=f_sitio, fill=(90, 105, 130))
             else:
                 d.text((cx, y + 34), "—", font=f_precio, fill=(150, 160, 175))
