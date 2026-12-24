@@ -1,6 +1,6 @@
 """Publica el post diario en la página de Facebook y en Instagram.
 
-Uso: python3 store/redes/publicar_diario.py CARPETA [--prueba]
+Uso: python3 store/redes/publicar_diario.py CARPETA [--especial] [--prueba]
 CARPETA es la que deja generar_diario.py (precios.png y texto.txt).
 Lo lanza cada mañana .github/workflows/post-diario.yml.
 
@@ -13,6 +13,8 @@ Instagram se sacan del propio token.
 --prueba comprueba el token, la página y la cuenta de Instagram sin publicar.
 --comprobar solo mira si ya hay post de hoy en Instagram (la tarea lo usa antes
 de generar la imagen; escribe publicado=si|no en GITHUB_OUTPUT).
+--especial publica un post suelto (una felicitación, un hito): CARPETA tiene un
+único .png y texto.txt, que va igual en las dos redes (máximo 5 etiquetas).
 
 Instagram no sube archivos: pide una dirección pública de la imagen. Se usa
 la de la foto recién publicada en Facebook.
@@ -92,17 +94,24 @@ def texto_instagram(texto_fb):
     return "\n".join(lineas).strip() + "\n\n" + ETIQUETAS_IG
 
 
-def ya_publicado_hoy(id_ig, token):
+def ya_publicado_hoy(id_ig, token, frase="más barata hoy"):
     """Por si la tarea se lanza dos veces el mismo día."""
     hoy = date.today().isoformat()
     medios = llamar("GET", f"{id_ig}/media", token, {"fields": "timestamp,caption", "limit": 5})
-    return any(m.get("timestamp", "").startswith(hoy) and "más barata hoy" in (m.get("caption") or "")
+    return any(m.get("timestamp", "").startswith(hoy) and frase in (m.get("caption") or "")
                for m in medios.get("data", []))
 
 
 def main():
     carpeta = Path(sys.argv[1])
     prueba = "--prueba" in sys.argv
+    especial = "--especial" in sys.argv
+    frase = "más barata hoy"
+    if especial:
+        imagenes = sorted(carpeta.glob("*.png"))
+        if len(imagenes) != 1:
+            raise SystemExit(f"Se espera un solo .png en {carpeta} y hay {len(imagenes)}.")
+        frase = (carpeta / "texto.txt").read_text(encoding="utf-8").strip().splitlines()[0]
     token = os.environ.get("META_TOKEN", "").strip()
     if not token:
         raise SystemExit("Falta META_TOKEN.")
@@ -119,12 +128,13 @@ def main():
     if prueba:
         print("Prueba: todo en orden, no se ha publicado nada.")
         return
-    if ya_publicado_hoy(id_ig, token_pagina):
+    if ya_publicado_hoy(id_ig, token_pagina, frase):
         print("Hoy ya se había publicado en Instagram: no se repite.")
         return
 
     texto = (carpeta / "texto.txt").read_text(encoding="utf-8")
-    imagen = carpeta / "precios.png"
+    imagen = imagenes[0] if especial else carpeta / "precios.png"
+    texto_ig = texto.strip() if especial else texto_instagram(texto)
 
     foto = llamar("POST", f"{id_pagina}/photos", token_pagina, {"message": texto}, archivo=imagen)
     print(f"Facebook: publicado ({foto.get('post_id', foto['id'])})")
@@ -132,7 +142,7 @@ def main():
     url = max(imagenes, key=lambda i: i["width"])["source"]
 
     contenedor = llamar("POST", f"{id_ig}/media", token_pagina,
-                        {"image_url": url, "caption": texto_instagram(texto)})["id"]
+                        {"image_url": url, "caption": texto_ig})["id"]
     for _ in range(30):  # Instagram tarda unos segundos en procesar la imagen
         estado = llamar("GET", contenedor, token_pagina, {"fields": "status_code"}).get("status_code")
         if estado == "FINISHED":

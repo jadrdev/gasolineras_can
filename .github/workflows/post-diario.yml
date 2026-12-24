@@ -23,6 +23,10 @@ on:
         description: "Solo comprobar el token, sin publicar"
         type: boolean
         default: true
+      especial:
+        description: "Carpeta de un post especial (p. ej. store/redes/navidad); vacío = precios de hoy"
+        type: string
+        default: ""
 
 jobs:
   publicar:
@@ -44,22 +48,28 @@ jobs:
         if: steps.hora.outputs.toca == 'si'
       - name: ¿Ya hay post de hoy?
         id: hecho
-        if: steps.hora.outputs.toca == 'si' && !inputs.prueba
+        if: steps.hora.outputs.toca == 'si' && !inputs.prueba && !inputs.especial
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
         run: python3 store/redes/publicar_diario.py . --comprobar
       - name: Generar imagen y texto
-        if: steps.hora.outputs.toca == 'si' && steps.hecho.outputs.publicado != 'si'
+        if: steps.hora.outputs.toca == 'si' && steps.hecho.outputs.publicado != 'si' && !inputs.especial
         run: |
           python3 -m pip install --quiet --break-system-packages pillow
           echo "CARPETA=$(python3 store/redes/generar_diario.py)" >> "$GITHUB_ENV"
       - name: Publicar
-        if: steps.hora.outputs.toca == 'si' && steps.hecho.outputs.publicado != 'si'
+        if: steps.hora.outputs.toca == 'si' && steps.hecho.outputs.publicado != 'si' && !inputs.especial
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
         run: python3 store/redes/publicar_diario.py "$CARPETA" ${{ inputs.prueba && '--prueba' || '' }}
+      - name: Publicar post especial
+        if: inputs.especial
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          ESPECIAL: ${{ inputs.especial }}
+        run: python3 store/redes/publicar_diario.py "$ESPECIAL" --especial ${{ inputs.prueba && '--prueba' || '' }}
       - uses: actions/upload-artifact@v4
-        if: steps.hora.outputs.toca == 'si' && steps.hecho.outputs.publicado != 'si'
+        if: steps.hora.outputs.toca == 'si' && steps.hecho.outputs.publicado != 'si' && !inputs.especial
         with:
           name: post-diario
           path: ${{ env.CARPETA }}
