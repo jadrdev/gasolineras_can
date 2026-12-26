@@ -28,6 +28,7 @@ App Store: los mismos textos en es, en-GB y de.
 
 ## Estado
 
-- Sin subir ni enviar a revisión.
-- **Sin probar:** enviar una propuesta desde un móvil.
-- **Por revisar antes de enviar:** si hay que declarar las propuestas (texto libre, sin cuenta) en la privacidad de las dos tiendas y en `docs/privacy-policy.html`.
+- **App Store:** build 31 subida el 26/12 con `xcodebuild -exportArchive`. Versión 1.0.14 con la build 31, novedades en es/en-GB/de y nota para revisión actualizada. Sin enviar a revisión.
+- **Google Play:** AAB 31 (1.0.14) guardado en Producción, notas en es-ES/en-GB/de-DE. Sin enviar a revisión.
+- **Privacidad:** no hay que cambiar nada en las tiendas; «Otro contenido del usuario» ya estaba declarado en las dos. En `docs/privacy-policy.html` se añaden las correcciones de puntos de recarga.
+- **Sin probar:** enviar una propuesta de verdad desde un móvil.
