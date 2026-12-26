@@ -895,4 +895,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get evPickOne => 'Pick a charging point to see its details.';
+
+  @override
+  String get evFixAction => 'Correct name or address';
+
+  @override
+  String get evFixTitle => 'Correct details';
+
+  @override
+  String get evFixIntro =>
+      'Enter the correct name or address. We review every suggestion before publishing it and don\'t store who sent it.';
+
+  @override
+  String get evFixName => 'Name';
+
+  @override
+  String get evFixAddress => 'Address';
+
+  @override
+  String get evFixComment => 'Comment (optional)';
+
+  @override
+  String get evFixSend => 'Send';
+
+  @override
+  String get evFixThanks => 'Thank you! We\'ll review the correction.';
+
+  @override
+  String get evFixError => 'Could not send it. Please try again later.';
 }

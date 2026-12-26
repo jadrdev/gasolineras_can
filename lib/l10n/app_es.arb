@@ -513,5 +513,14 @@
   "evSwitchToElectric": "Ver puntos de carga",
   "evSwitchToFuel": "Ver gasolineras",
   "stationPickOne": "Elige una gasolinera para ver su ficha.",
-  "evPickOne": "Elige un punto de carga para ver su ficha."
+  "evPickOne": "Elige un punto de carga para ver su ficha.",
+  "evFixAction": "Corregir nombre o dirección",
+  "evFixTitle": "Corregir datos",
+  "evFixIntro": "Escribe el nombre o la dirección correctos. Revisamos cada propuesta antes de publicarla y no guardamos quién la envía.",
+  "evFixName": "Nombre",
+  "evFixAddress": "Dirección",
+  "evFixComment": "Comentario (opcional)",
+  "evFixSend": "Enviar",
+  "evFixThanks": "¡Gracias! Revisaremos la corrección.",
+  "evFixError": "No se pudo enviar. Inténtalo de nuevo más tarde."
 }

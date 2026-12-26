@@ -82,19 +82,7 @@ class ChargingListViewState extends State<ChargingListView> {
       }
       return true;
     }).toList();
-    list.sort((a, b) {
-      // Los que están fuera de servicio, al final.
-      final out =
-          (a.status == ChargingStatus.notOperational ? 1 : 0) -
-          (b.status == ChargingStatus.notOperational ? 1 : 0);
-      if (out != 0) return out;
-      final byDistance = (a.distance ?? double.infinity).compareTo(
-        b.distance ?? double.infinity,
-      );
-      if (!widget.sortByPrice) return byDistance;
-      final byPrice = a.sortPrice.compareTo(b.sortPrice);
-      return byPrice != 0 ? byPrice : byDistance;
-    });
+    ordenarPuntos(list, porPrecio: widget.sortByPrice);
     return list;
   }
 

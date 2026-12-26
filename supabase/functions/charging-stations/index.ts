@@ -16,6 +16,7 @@
 // Con ?dry=1 descarga y resume, pero no toca la tabla.
 
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import { corregir } from "./correcciones.ts";
 import { canaryTime, metres, parseLocation, type ReveStation } from "./reve.ts";
 
 const REVE = "https://www.mapareve.es/api/public/v1";
@@ -62,16 +63,24 @@ async function run(dry: boolean) {
     .map((l) => parseLocation(l, local))
     .filter((s): s is ReveStation => s != null);
 
-  const { data: ocm, error: ocmError } = await db
+  const { data, error: ocmError } = await db
     .from("charging_points")
     .select("id, name, operator, address, town, postcode, latitude, longitude, connectors, max_kw, points, status, price_kwh, free, usage_cost, ocm_updated")
     .limit(5000);
   if (ocmError) throw ocmError;
+  // Si fallan, se sigue sin ellas: mejor un nombre viejo que datos sin renovar.
+  const { data: correcciones, error: correccionesError } = await db
+    .from("charging_corrections")
+    .select("punto_id, nombre, direccion")
+    .eq("estado", "aprobada")
+    .order("creada");
+  if (correccionesError) console.error(correccionesError);
+  const ocm = corregir(data ?? [], correcciones ?? []);
 
   // Cada punto de OCM: o es uno de REVE (y le presta nombre y municipio) o va aparte.
   const prestado = new Map<string, any>();
   const soloOcm: any[] = [];
-  for (const p of ocm ?? []) {
+  for (const p of ocm) {
     let best: ReveStation | null = null, bestD = MISMO_SITIO_M;
     for (const s of reve) {
       if (Math.abs(s.latitude - p.latitude) > 0.002) continue;
@@ -147,7 +156,7 @@ async function run(dry: boolean) {
     reveWithPrice: reve.filter((s) => s.price_kwh != null || s.free).length,
     priceFromOcm: rows.filter((r) => r.source === "reve" && r.price_source === "ocm").length,
     reveOutOfService: reve.filter((s) => s.status === "not_operational").length,
-    ocmMatched: (ocm?.length ?? 0) - soloOcm.length,
+    ocmMatched: ocm.length - soloOcm.length,
     ocmOnly: soloOcm.length,
     total: rows.length,
     removed: 0,

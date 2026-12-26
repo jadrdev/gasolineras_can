@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/format.dart';
 import '../../core/map_tools.dart';
 import '../../l10n/l10n.dart';
+import 'charging_correction.dart';
 import 'charging_point.dart';
 import 'charging_widgets.dart';
 
@@ -166,6 +167,18 @@ class _ChargingDetailPageState extends State<ChargingDetailPage> {
             if (point.priceKwh != null) ...[
               const SizedBox(height: 16),
               _calculator(l10n, theme, point.priceKwh!),
+            ],
+            // Los de Red Eléctrica no: sus condiciones no dejan cambiar datos.
+            if (point.source == ChargingSource.ocm) ...[
+              const SizedBox(height: 16),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: () => corregirPunto(context, point),
+                  icon: const Icon(Icons.edit_outlined),
+                  label: Text(l10n.evFixAction),
+                ),
+              ),
             ],
             const SizedBox(height: 24),
             ChargingAttribution(point: point),

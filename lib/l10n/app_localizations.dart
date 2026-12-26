@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1539,6 +1536,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Elige un punto de carga para ver su ficha.'**
   String get evPickOne;
+
+  /// No description provided for @evFixAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Corregir nombre o dirección'**
+  String get evFixAction;
+
+  /// No description provided for @evFixTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Corregir datos'**
+  String get evFixTitle;
+
+  /// No description provided for @evFixIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe el nombre o la dirección correctos. Revisamos cada propuesta antes de publicarla y no guardamos quién la envía.'**
+  String get evFixIntro;
+
+  /// No description provided for @evFixName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get evFixName;
+
+  /// No description provided for @evFixAddress.
+  ///
+  /// In es, this message translates to:
+  /// **'Dirección'**
+  String get evFixAddress;
+
+  /// No description provided for @evFixComment.
+  ///
+  /// In es, this message translates to:
+  /// **'Comentario (opcional)'**
+  String get evFixComment;
+
+  /// No description provided for @evFixSend.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar'**
+  String get evFixSend;
+
+  /// No description provided for @evFixThanks.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Gracias! Revisaremos la corrección.'**
+  String get evFixThanks;
+
+  /// No description provided for @evFixError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo enviar. Inténtalo de nuevo más tarde.'**
+  String get evFixError;
 }
 
 class _AppLocalizationsDelegate

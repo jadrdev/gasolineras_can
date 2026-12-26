@@ -904,4 +904,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get evPickOne => 'Elige un punto de carga para ver su ficha.';
+
+  @override
+  String get evFixAction => 'Corregir nombre o dirección';
+
+  @override
+  String get evFixTitle => 'Corregir datos';
+
+  @override
+  String get evFixIntro =>
+      'Escribe el nombre o la dirección correctos. Revisamos cada propuesta antes de publicarla y no guardamos quién la envía.';
+
+  @override
+  String get evFixName => 'Nombre';
+
+  @override
+  String get evFixAddress => 'Dirección';
+
+  @override
+  String get evFixComment => 'Comentario (opcional)';
+
+  @override
+  String get evFixSend => 'Enviar';
+
+  @override
+  String get evFixThanks => '¡Gracias! Revisaremos la corrección.';
+
+  @override
+  String get evFixError => 'No se pudo enviar. Inténtalo de nuevo más tarde.';
 }

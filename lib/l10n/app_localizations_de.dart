@@ -903,4 +903,33 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get evPickOne => 'Wähle einen Ladepunkt, um die Details zu sehen.';
+
+  @override
+  String get evFixAction => 'Name oder Adresse korrigieren';
+
+  @override
+  String get evFixTitle => 'Daten korrigieren';
+
+  @override
+  String get evFixIntro =>
+      'Gib den richtigen Namen oder die richtige Adresse ein. Wir prüfen jeden Vorschlag vor der Veröffentlichung und speichern nicht, wer ihn gesendet hat.';
+
+  @override
+  String get evFixName => 'Name';
+
+  @override
+  String get evFixAddress => 'Adresse';
+
+  @override
+  String get evFixComment => 'Kommentar (optional)';
+
+  @override
+  String get evFixSend => 'Senden';
+
+  @override
+  String get evFixThanks => 'Danke! Wir prüfen die Korrektur.';
+
+  @override
+  String get evFixError =>
+      'Senden nicht möglich. Bitte versuche es später erneut.';
 }

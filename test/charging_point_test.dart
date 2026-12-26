@@ -54,6 +54,20 @@ void main() {
     expect(lista.map((p) => p.id), ['2', '1', '3']);
   });
 
+  test('por distancia, el de al lado sale primero aunque esté averiado', () {
+    final lejosBarato = ChargingPoint.fromJson(fila(id: 1, free: true))
+      ..distance = 12;
+    final cercaAveriado = ChargingPoint.fromJson(
+      fila(id: 2, price: 0.55, status: 'not_operational'),
+    )..distance = 0.05;
+    final cerca = ChargingPoint.fromJson(fila(id: 3))..distance = 0.3;
+    final lista = [lejosBarato, cerca, cercaAveriado];
+    ordenarPuntos(lista, porPrecio: false);
+    expect(lista.map((p) => p.id), ['2', '3', '1']);
+    ordenarPuntos(lista, porPrecio: true);
+    expect(lista.map((p) => p.id), ['1', '3', '2']);
+  });
+
   test('distancia en línea recta', () {
     final p = ChargingPoint.fromJson(fila());
     p.calcDistance(28.4636, -16.2518); // Santa Cruz

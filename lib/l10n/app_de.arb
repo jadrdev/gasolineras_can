@@ -239,5 +239,14 @@
   "evSwitchToElectric": "Ladepunkte anzeigen",
   "evSwitchToFuel": "Tankstellen anzeigen",
   "stationPickOne": "Wähle eine Tankstelle, um die Details zu sehen.",
-  "evPickOne": "Wähle einen Ladepunkt, um die Details zu sehen."
+  "evPickOne": "Wähle einen Ladepunkt, um die Details zu sehen.",
+  "evFixAction": "Name oder Adresse korrigieren",
+  "evFixTitle": "Daten korrigieren",
+  "evFixIntro": "Gib den richtigen Namen oder die richtige Adresse ein. Wir prüfen jeden Vorschlag vor der Veröffentlichung und speichern nicht, wer ihn gesendet hat.",
+  "evFixName": "Name",
+  "evFixAddress": "Adresse",
+  "evFixComment": "Kommentar (optional)",
+  "evFixSend": "Senden",
+  "evFixThanks": "Danke! Wir prüfen die Korrektur.",
+  "evFixError": "Senden nicht möglich. Bitte versuche es später erneut."
 }

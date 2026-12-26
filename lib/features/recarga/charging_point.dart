@@ -176,6 +176,26 @@ class ChargingPoint {
   }
 }
 
+/// Ordena la lista de puntos de recarga.
+///
+/// Por distancia manda solo la distancia: uno averiado al lado sigue saliendo
+/// el primero, con su aviso de fuera de servicio, para que no parezca que
+/// falta. Por precio, los averiados van al final.
+void ordenarPuntos(List<ChargingPoint> puntos, {required bool porPrecio}) {
+  int averiado(ChargingPoint p) =>
+      p.status == ChargingStatus.notOperational ? 1 : 0;
+  puntos.sort((a, b) {
+    final porDistancia = (a.distance ?? double.infinity).compareTo(
+      b.distance ?? double.infinity,
+    );
+    if (!porPrecio) return porDistancia;
+    final fuera = averiado(a) - averiado(b);
+    if (fuera != 0) return fuera;
+    final precio = a.sortPrice.compareTo(b.sortPrice);
+    return precio != 0 ? precio : porDistancia;
+  });
+}
+
 /// Lee los puntos de recarga de Supabase. Son ~1.000 en Canarias y se
 /// actualizan cada 15 minutos, así que se guardan en memoria 5 minutos.
 class ChargingRepository {

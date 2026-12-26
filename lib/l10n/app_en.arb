@@ -239,5 +239,14 @@
   "evSwitchToElectric": "Show charging points",
   "evSwitchToFuel": "Show petrol stations",
   "stationPickOne": "Pick a petrol station to see its details.",
-  "evPickOne": "Pick a charging point to see its details."
+  "evPickOne": "Pick a charging point to see its details.",
+  "evFixAction": "Correct name or address",
+  "evFixTitle": "Correct details",
+  "evFixIntro": "Enter the correct name or address. We review every suggestion before publishing it and don't store who sent it.",
+  "evFixName": "Name",
+  "evFixAddress": "Address",
+  "evFixComment": "Comment (optional)",
+  "evFixSend": "Send",
+  "evFixThanks": "Thank you! We'll review the correction.",
+  "evFixError": "Could not send it. Please try again later."
 }

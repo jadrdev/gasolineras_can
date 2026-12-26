@@ -57,6 +57,13 @@ class _GasStationListPageState extends State<GasStationListPage> {
   // «⚡ Eléctrico»: la lista pasa a ser de puntos de recarga.
   bool _electric = false;
 
+  /// Los puntos de recarga llevan su propio orden: lo normal es buscar el
+  /// que está al lado, así que empiezan por distancia y no por precio.
+  SortBy _evSort = SortBy.distancia;
+
+  /// Orden de los puntos de recarga; sin ubicación solo puede ser por precio.
+  SortBy get _evSortReal => _position == null ? SortBy.precio : _evSort;
+
   /// Pantalla ancha (iPhone Duo abierto): lista a la izquierda y la ficha
   /// de lo que se toque a la derecha, en vez de abrirla encima.
   bool _dosPaneles = false;
@@ -138,6 +145,10 @@ class _GasStationListPageState extends State<GasStationListPage> {
         (v) => v.name == prefs.getString('sortBy'),
         orElse: () => SortBy.precio,
       );
+      _evSort = SortBy.values.firstWhere(
+        (v) => v.name == prefs.getString('evSortBy'),
+        orElse: () => SortBy.distancia,
+      );
       _electric = fuel == 'electric';
       _fuel =
           profile?.preferredFuel ??
@@ -175,6 +186,7 @@ class _GasStationListPageState extends State<GasStationListPage> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('fuelType', _electric ? 'electric' : _fuel.name);
     await prefs.setString('sortBy', _sort.name);
+    await prefs.setString('evSortBy', _evSort.name);
   }
 
   Future<void> _refresh() async {
@@ -453,7 +465,7 @@ class _GasStationListPageState extends State<GasStationListPage> {
                     ),
                   PopupMenuButton<SortBy>(
                     tooltip: l10n.stationSortTooltip,
-                    initialValue: _sort,
+                    initialValue: _electric ? _evSortReal : _sort,
                     icon: const Icon(Icons.sort),
                     itemBuilder: (_) => [
                       PopupMenuItem(
@@ -467,7 +479,7 @@ class _GasStationListPageState extends State<GasStationListPage> {
                       ),
                     ],
                     onSelected: (sort) {
-                      setState(() => _sort = sort);
+                      setState(() => _electric ? _evSort = sort : _sort = sort);
                       _savePreferences();
                     },
                   ),
@@ -495,7 +507,7 @@ class _GasStationListPageState extends State<GasStationListPage> {
                       _zone == 'nearby' &&
                       _query.trim().isEmpty &&
                       _position != null,
-                  sortByPrice: _sort == SortBy.precio,
+                  sortByPrice: _evSortReal == SortBy.precio,
                   onSelect: _dosPaneles
                       ? (point) => setState(() => _puntoSeleccionado = point)
                       : null,
