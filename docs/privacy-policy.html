@@ -1,116 +1,25 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Política de Privacidad - Gasolineras de Canarias</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-        }
-        
-        h1 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 2.5em;
-        }
-        
-        .app-name {
-            color: #764ba2;
-            font-weight: 600;
-        }
-        
-        .last-updated {
-            color: #666;
-            font-size: 0.9em;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #f0f0f0;
-        }
-        
-        h2 {
-            color: #667eea;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            font-size: 1.5em;
-        }
-        
-        p {
-            margin-bottom: 15px;
-            text-align: justify;
-        }
-        
-        ul {
-            margin-left: 20px;
-            margin-bottom: 15px;
-        }
-        
-        li {
-            margin-bottom: 8px;
-        }
-        
-        .highlight {
-            background: #f8f9ff;
-            padding: 15px;
-            border-left: 4px solid #667eea;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-        
-        .contact {
-            background: #f8f9ff;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 30px;
-        }
-        
-        .contact h3 {
-            color: #667eea;
-            margin-bottom: 10px;
-        }
-        
-        a {
-            color: #667eea;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px;
-            }
-            
-            h1 {
-                font-size: 2em;
-            }
-        }
-    </style>
+    <meta name="theme-color" content="#0558ad">
+    <link rel="icon" type="image/png" href="img/icono.png">
+    <link rel="apple-touch-icon" href="img/icono.png">
+    <link rel="preload" href="fuentes/roboto.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="estilo.css">
 </head>
+
 <body>
-    <div class="container">
+    <div class="franja">
+        <header class="ancho barra">
+            <a class="marca" href="./"><img src="img/icono.png" alt="" width="40" height="40">GasoCan</a>
+        </header>
+    </div>
+
+    <main class="texto-legal">
         <h1>Política de Privacidad</h1>
         <p class="app-name">Gasolineras de Canarias</p>
         <p class="last-updated">Última actualización: 26 de diciembre de 2026</p>
@@ -203,10 +112,19 @@
                 <li><strong>GitHub:</strong> <a href="https://github.com/jadrdev/gasolineras_can" target="_blank">github.com/jadrdev/gasolineras_can</a></li>
             </ul>
         </div>
-        
-        <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-            © 2025 Gasolineras de Canarias. Todos los derechos reservados.
-        </p>
-    </div>
+    </main>
+
+    <footer class="pie">
+        <div class="ancho">
+            <nav aria-label="Enlaces legales">
+                <a href="privacy-policy.html">Política de privacidad</a>
+                <a href="delete-account.html">Eliminar mi cuenta</a>
+                <a href="mailto:jadrdev@gmail.com">Contacto</a>
+                <a href="https://www.jadrdev.com/">JadrDev</a>
+            </nav>
+            <p>© 2025-2026 Gasolineras de Canarias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
 </body>
+
 </html>
