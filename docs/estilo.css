@@ -19,10 +19,10 @@
     --verde: #0b7a53;
     --cielo-1: #0558ad;
     --cielo-2: #1f78cc;
-    --teide-1: #1768b8;
-    --teide-2: #11559a;
-    --costa: #0b427d;
-    --mar: #07315f;
+    --isla: #f3f9ff;
+    --isla-canto: #8fc0ef;
+    --orilla: rgba(255, 255, 255, .16);
+    --boton: #0667c4;
     --banda-verde: #0a6847;
     --pie: #062b52;
 }
@@ -39,10 +39,10 @@
         --verde: #4fd49b;
         --cielo-1: #061a33;
         --cielo-2: #0e4b8a;
-        --teide-1: #1b62a6;
-        --teide-2: #124680;
-        --costa: #0a2c54;
-        --mar: #061c37;
+            --isla: #cfe4fa;
+        --isla-canto: #4d82b8;
+        --orilla: rgba(255, 255, 255, .09);
+        --boton: #1f78cc;
         --banda-verde: #07452f;
         --pie: #050c15;
     }
@@ -95,14 +95,33 @@ h3 { font-size: 1.3rem; font-weight: 700; }
 .movil { background: #0a0f16; padding: 9px; border-radius: 44px; box-shadow: 0 0 0 1.5px #46566a, 0 24px 48px rgba(3, 20, 45, .35); }
 .movil img { width: 100%; border-radius: 36px; }
 
-/* Portada */
-.portada { position: relative; color: #ffffff; background: linear-gradient(var(--cielo-1), var(--cielo-2) 78%); overflow: hidden; isolation: isolate; }
-.paisaje { position: absolute; inset: auto 0 0; width: 100%; height: 56%; max-width: none; z-index: -1; }
-.portada .dos { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; min-height: 620px; }
-.portada .mensaje { padding-block: clamp(36px, 7vw, 92px) 200px; }
-.portada p { font-size: 1.25rem; line-height: 1.5; max-width: 32em; margin-block: 20px 30px; }
-.portada small { display: block; font-size: 1rem; margin-top: 18px; }
-.portada .movil { width: min(320px, 100%); margin: 28px auto -130px; align-self: start; }
+/* Portada: el archipiélago */
+.portada { color: #ffffff; background: linear-gradient(var(--cielo-1), var(--cielo-2)); overflow: hidden; }
+.portada .mensaje { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; padding-block: clamp(28px, 4vw, 56px) 8px; }
+.portada p { font-size: 1.25rem; line-height: 1.5; margin-top: 18px; max-width: 30em; }
+.portada small { display: block; font-size: 1rem; margin-top: 14px; }
+.archipielago { position: relative; margin-bottom: 28px; }
+.archipielago svg { width: 100%; overflow: visible; }
+.orilla { fill: var(--orilla); stroke: var(--orilla); stroke-width: 16; stroke-linejoin: round; }
+.fondo-isla { fill: var(--isla-canto); }
+.isla { fill: var(--isla); }
+.portada .leyenda { position: absolute; left: 0; top: 9%; margin: 0; font-size: 1rem; font-weight: 500; }
+.etiquetas { list-style: none; }
+.mensaje .tienda { flex: 1 1 210px; padding-inline: 12px; }
+.etiquetas li { position: absolute; transform: translateX(-50%); display: grid; justify-items: center; gap: 3px; padding-top: 8px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.etiquetas li.lado { transform: translate(-100%, -50%); justify-items: end; padding: 0 6px 0 0; }
+.etiquetas b { background: #ffffff; color: #0558ad; border-radius: 8px; padding: 3px 9px; font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Lo más barato de cada isla */
+.titular { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
+.combustible { display: flex; background: var(--suave); border-radius: 14px; padding: 5px; }
+.combustible button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 10px; background: none; color: var(--texto); font: inherit; font-weight: 600; cursor: pointer; }
+.combustible button[aria-pressed=true] { background: var(--boton); color: #ffffff; }
+.ocho { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 32px; margin-top: 44px; }
+.ocho svg { width: 100%; height: 92px; fill: var(--boton); margin-bottom: 16px; }
+.ocho strong { display: block; font-size: 2.1rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; color: var(--verde); font-variant-numeric: tabular-nums; }
+.ocho p { color: var(--apagado); line-height: 1.4; margin-top: 4px; }
+.nota { color: var(--apagado); font-size: .95rem; margin-top: 40px; }
 
 /* Calculadora */
 .calculadora { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
@@ -172,10 +191,10 @@ h3 { font-size: 1.3rem; font-weight: 700; }
 @media (max-width: 820px) {
     .barra nav { display: none; }
     .pie .barra nav, .pie nav { display: flex; }
-    .portada .dos { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
-    .portada .mensaje { padding-block: 28px 12px; }
-    .portada .movil { width: min(290px, 78%); margin: 28px auto -210px; }
-    .paisaje { height: 44%; }
+    .portada .mensaje { grid-template-columns: minmax(0, 1fr); }
+    .etiquetas li { font-size: .85rem; }
+    .etiquetas b { font-size: .85rem; padding: 2px 6px; }
+    .ocho { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .calculadora, .electricos .dos, .prensa { grid-template-columns: minmax(0, 1fr); }
     .electricos .texto { padding-bottom: 0; }
     .electricos .pantalla { width: min(400px, 100%); margin-inline: auto; }
@@ -185,6 +204,13 @@ h3 { font-size: 1.3rem; font-weight: 700; }
 
 @media (max-width: 480px) {
     .tienda { flex: 1 1 100%; }
+    .archipielago { margin-block: 20px 40px; }
+    .etiquetas, .portada .leyenda { display: none; }
+    .ocho { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .ocho li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; column-gap: 16px; align-items: center; }
+    .ocho svg { grid-row: 1 / 3; height: 64px; margin: 0; }
+    .ocho strong { font-size: 1.6rem; }
+    .ocho p { grid-column: 2 / 4; margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
