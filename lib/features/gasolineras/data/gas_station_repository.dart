@@ -41,12 +41,7 @@ class GasStationRepository {
       return cached;
     }
     try {
-      final stations = await fetchStations(
-        28.5,
-        -15.8,
-        radiusKm: 300,
-        limit: 2000,
-      );
+      final stations = await _fetchCanarias();
       // The current API treats pagina as compatibility-only. Never silently
       // advertise a complete catalog when the response reaches its limit.
       if (stations.length >= 2000) {
@@ -78,17 +73,27 @@ class GasStationRepository {
     }
   }
 
-  Future<List<GasStation>> fetchStations(
+  /// Gasolineras a menos de [radiusKm] de una posición. Se calcula en el móvil
+  /// con el catálogo ya descargado: la ubicación del usuario nunca se envía.
+  Future<List<GasStation>> fetchNearby(
     double lat,
     double lng, {
-    int radiusKm = 16,
-    int limit = 2000,
+    double radiusKm = 16,
   }) async {
+    final catalog = await fetchCatalog();
+    return catalog.stations.where((s) {
+      s.calcularDistancia(lat, lng);
+      return s.distancia! <= radiusKm;
+    }).toList();
+  }
+
+  /// Siempre pide toda Canarias, sin coordenadas del usuario.
+  Future<List<GasStation>> _fetchCanarias() async {
     final url = Uri.https('api.precioil.es', '/estaciones/radio', {
-      'latitud': '$lat',
-      'longitud': '$lng',
-      'radio': '$radiusKm',
-      'limite': '$limit',
+      'latitud': '28.5',
+      'longitud': '-15.8',
+      'radio': '300',
+      'limite': '2000',
       'pagina': '1',
       'fields': 'current',
     });

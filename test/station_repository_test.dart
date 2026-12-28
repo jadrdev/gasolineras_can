@@ -44,6 +44,37 @@ void main() {
   );
 
   test(
+    'Nearby stations are computed locally; user GPS is never sent',
+    () async {
+      final urls = <Uri>[];
+      final repo = GasStationRepository(
+        client: MockClient((request) async {
+          urls.add(request.url);
+          return jsonResponse(jsonEncode([stationJson()]), 200);
+        }),
+      );
+      final station = (await repo.fetchCatalog()).stations.single;
+      final near = await repo.fetchNearby(
+        station.latitud + 0.01234,
+        station.longitud,
+      );
+      expect(near.single.nombre, station.nombre);
+      expect(near.single.distancia, closeTo(1.37, 0.05));
+      expect(
+        await repo.fetchNearby(station.latitud + 1, station.longitud),
+        isEmpty,
+      );
+      SharedPreferences.setMockInitialValues({});
+      await repo.fetchNearby(station.latitud + 0.01234, station.longitud);
+      expect(urls, isNotEmpty);
+      for (final url in urls) {
+        expect(url.queryParameters['latitud'], '28.5');
+        expect(url.queryParameters['longitud'], '-15.8');
+      }
+    },
+  );
+
+  test(
     'Fresh cache avoids a second request; failed refresh keeps known prices',
     () async {
       var requests = 0;

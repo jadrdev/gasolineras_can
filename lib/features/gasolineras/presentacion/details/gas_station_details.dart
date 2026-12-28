@@ -129,17 +129,12 @@ class _GasStationDetailPageState extends State<GasStationDetailPage> {
         return;
       }
       final pos = await determinePosition();
-      final stations = await GasStationRepository().fetchStations(
+      final stations = await GasStationRepository().fetchNearby(
         pos.latitude,
         pos.longitude,
       );
       if (mounted) {
-        setState(
-          () => _nearbyStations = stations.where((s) {
-            s.calcularDistancia(pos.latitude, pos.longitude);
-            return (s.distancia ?? double.infinity) <= 16;
-          }).toList(),
-        );
+        setState(() => _nearbyStations = stations);
       }
     } catch (_) {
       // The cost calculation remains available without nearby comparisons.
