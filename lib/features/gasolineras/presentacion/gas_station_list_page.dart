@@ -1,7 +1,6 @@
 import '../../recarga/charging_point.dart';
 import '../../recarga/charging_detail_page.dart';
 import 'dart:math' show min;
-import 'package:gasolineras_can/core/widgets/distancia_destacada.dart';
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -788,9 +787,7 @@ class _GasStationListPageState extends State<GasStationListPage> {
                 price: price,
                 liters: _tankLiters,
                 badge: masBarata ? _etiquetaMasBarata() : null,
-                trailing: station.distancia == null
-                    ? null
-                    : DistanciaDestacada(km: station.distancia!),
+                km: station.distancia,
                 notice: stale && price != null
                     ? _avisoPrecioAntiguo(station)
                     : null,

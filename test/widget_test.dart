@@ -268,35 +268,37 @@ void main() {
     expect(find.text('2,2 km'), findsOneWidget);
   });
 
-  testWidgets('The badge never pushes the distance below the price', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        locale: Locale('es'),
-        localizationsDelegates: delegadosIdioma,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Center(
-          child: SizedBox(
-            width: 400,
-            child: StationPriceSummary(
-              fuel: FuelType.g95,
-              price: 1.2,
-              liters: 0,
-              badge: SizedBox(key: Key('badge'), width: 200, height: 20),
-              trailing: SizedBox(key: Key('km'), width: 100, height: 20),
+  // En el Xiaomi del usuario la distancia caía debajo del precio.
+  for (final width in [272.0, 300.0, 344.0, 400.0]) {
+    testWidgets('Distance stays right of the price at $width', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('es'),
+          localizationsDelegates: delegadosIdioma,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Center(
+            child: SizedBox(
+              width: width,
+              child: const StationPriceSummary(
+                fuel: FuelType.g95,
+                price: 1.135,
+                liters: 50,
+                badge: SizedBox(width: 160, height: 20),
+                km: 13.7,
+              ),
             ),
           ),
         ),
-      ),
-    );
-    final precio = tester.getRect(
-      find.textContaining('1,200', findRichText: true).first,
-    );
-    final km = tester.getRect(find.byKey(const Key('km')));
-    expect(km.left, greaterThan(precio.right));
-    expect(km.bottom, moreOrLessEquals(precio.bottom, epsilon: 1));
-  });
+      );
+      expect(tester.takeException(), isNull);
+      final estimado = tester.getRect(find.textContaining('para 50 L'));
+      final km = tester.getRect(find.text('13,7 km'));
+      final pie = tester.getRect(find.text('en línea recta'));
+      expect(km.left, greaterThan(estimado.left));
+      expect(pie.left, greaterThanOrEqualTo(estimado.right));
+      expect(pie.bottom, moreOrLessEquals(estimado.bottom, epsilon: 1));
+    });
+  }
 
   testWidgets('Favorite delete failure restores star and explains failure', (
     tester,

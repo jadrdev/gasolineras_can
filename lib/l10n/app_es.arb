@@ -155,7 +155,7 @@
   "stationRetry": "Reintentar",
   "stationUnknownDate": "fecha desconocida",
   "stationLowestPrice": "Precio más bajo",
-  "stationStraightLineCaption": "aprox. en línea recta",
+  "stationStraightLineCaption": "en línea recta",
   "stationStraightLineKm": "{km} km aprox. en línea recta",
   "@stationStraightLineKm": {
     "placeholders": {
@@ -237,7 +237,7 @@
       }
     }
   },
-  "stationMapTitle": "{count, plural, =1{Mapa · 1 gasolinera} other{Mapa · {count} gasolineras}}",
+  "stationMapTitle": "{count, plural, =1{1 gasolinera} other{{count} gasolineras}}",
   "@stationMapTitle": {
     "placeholders": {
       "count": {

@@ -694,7 +694,7 @@ abstract class AppLocalizations {
   /// No description provided for @stationStraightLineCaption.
   ///
   /// In es, this message translates to:
-  /// **'aprox. en línea recta'**
+  /// **'en línea recta'**
   String get stationStraightLineCaption;
 
   /// No description provided for @stationStraightLineKm.
@@ -796,7 +796,7 @@ abstract class AppLocalizations {
   /// No description provided for @stationMapTitle.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{Mapa · 1 gasolinera} other{Mapa · {count} gasolineras}}'**
+  /// **'{count, plural, =1{1 gasolinera} other{{count} gasolineras}}'**
   String stationMapTitle(int count);
 
   /// No description provided for @stationNoStationsToShow.

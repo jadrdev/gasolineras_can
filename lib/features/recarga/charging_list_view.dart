@@ -248,19 +248,9 @@ class ChargingListViewState extends State<ChargingListView> {
               if (point.operator != null)
                 Text(point.operator!, style: theme.textTheme.bodySmall),
               const SizedBox(height: 8),
-              SizedBox(
-                width: double.infinity,
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.end,
-                  spacing: 12,
-                  runSpacing: 8,
-                  children: [
-                    ChargingPriceSummary(point: point),
-                    if (point.distance != null)
-                      DistanciaDestacada(km: point.distance!),
-                  ],
-                ),
+              PrecioConDistancia(
+                precio: ChargingPriceSummary(point: point),
+                km: point.distance,
               ),
               const SizedBox(height: 8),
               ConnectorChips(point: point),

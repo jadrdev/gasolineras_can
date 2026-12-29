@@ -1,4 +1,5 @@
 import 'package:gasolineras_can/core/format.dart';
+import 'package:gasolineras_can/core/widgets/distancia_destacada.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gasolineras_can/features/gasolineras/fuel_colors.dart';
 import 'package:gasolineras_can/l10n/l10n.dart';
@@ -12,9 +13,8 @@ class StationPriceSummary extends StatelessWidget {
   /// Aviso junto al combustible, por ejemplo «Precio más bajo».
   final Widget? badge;
 
-  /// Dato a la derecha del precio, como la distancia. Con letra muy grande
-  /// baja de línea.
-  final Widget? trailing;
+  /// Distancia, a la derecha del precio.
+  final double? km;
 
   /// Advertencia justo encima del precio, por ejemplo si es antiguo.
   final Widget? notice;
@@ -25,7 +25,7 @@ class StationPriceSummary extends StatelessWidget {
     required this.price,
     required this.liters,
     this.badge,
-    this.trailing,
+    this.km,
     this.notice,
   });
 
@@ -86,19 +86,7 @@ class StationPriceSummary extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         ?notice,
-        if (trailing == null)
-          importe
-        else
-          SizedBox(
-            width: double.infinity,
-            child: Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.end,
-              spacing: 12,
-              runSpacing: 8,
-              children: [importe, trailing!],
-            ),
-          ),
+        PrecioConDistancia(precio: importe, km: km),
       ],
     );
   }

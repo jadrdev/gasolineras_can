@@ -347,7 +347,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stationLowestPrice => 'Lowest price';
 
   @override
-  String get stationStraightLineCaption => 'approx. straight line';
+  String get stationStraightLineCaption => 'straight line';
 
   @override
   String stationStraightLineKm(String km) {
@@ -419,8 +419,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Map · $count stations',
-      one: 'Map · 1 station',
+      other: '$count stations',
+      one: '1 station',
     );
     return '$_temp0';
   }
