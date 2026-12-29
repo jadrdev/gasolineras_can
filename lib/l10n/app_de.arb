@@ -98,6 +98,8 @@
   "stationClearSearchAll": "Suche löschen und alle Kanaren anzeigen",
   "stationRetry": "Erneut versuchen",
   "stationUnknownDate": "unbekanntes Datum",
+  "stationLowestPrice": "Niedrigster Preis",
+  "stationStraightLineCaption": "ca. Luftlinie",
   "stationStraightLineKm": "Ca. {km} km Luftlinie",
   "stationUpdatedAt": "Aktualisiert · {date}",
   "stationStalePriceAt": "Preis nicht aktuell · {date}",

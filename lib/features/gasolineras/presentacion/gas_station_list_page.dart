@@ -18,6 +18,7 @@ import '../../favoritos/data.dart';
 import '../../favoritos/presentacion.dart';
 import '../BLoC/gas_station_bloc.dart';
 import '../data/gas_station_repository.dart';
+import '../data/precio_mas_bajo.dart';
 import '../data/station_search.dart';
 import 'widgets/station_price_summary.dart';
 import '../fuel_colors.dart';
@@ -326,6 +327,7 @@ class _GasStationListPageState extends State<GasStationListPage> {
           ? state.stations
           : <GasStation>[];
       final filtered = _visibleStations(stations);
+      final masBaratas = idsPrecioMasBajo(filtered, _fuel);
       final municipalities =
           _electric
                 ? <String>[]
@@ -607,7 +609,12 @@ class _GasStationListPageState extends State<GasStationListPage> {
                                     ],
                                   ),
                                 )
-                              : _stationCard(filtered[index]),
+                              : _stationCard(
+                                  filtered[index],
+                                  masBarata: masBaratas.contains(
+                                    filtered[index].id,
+                                  ),
+                                ),
                         )
                       : ListView(
                           physics: const AlwaysScrollableScrollPhysics(),
@@ -653,7 +660,64 @@ class _GasStationListPageState extends State<GasStationListPage> {
     return DateFormat.yMd(locale).add_Hm().format(date);
   }
 
-  Widget _stationCard(GasStation station) {
+  Widget _etiquetaMasBarata() {
+    final colors = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.primary,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.star_rounded, size: 16, color: colors.onPrimary),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(
+                context.l10n.stationLowestPrice,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: colors.onPrimary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _distancia(double km) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    final texto = decimal(km, 1);
+    return Semantics(
+      label: l10n.stationStraightLineKm(texto),
+      excludeSemantics: true,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Text(
+            '$texto km',
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            l10n.stationStraightLineCaption,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _stationCard(GasStation station, {required bool masBarata}) {
     final l10n = context.l10n;
     final price = station.priceFor(_fuel);
     final stale =
@@ -722,16 +786,18 @@ class _GasStationListPageState extends State<GasStationListPage> {
                 ],
               ),
               const SizedBox(height: 8),
+              // Precio y distancia, los dos datos para decidir, a la misma
+              // altura.
               StationPriceSummary(
                 fuel: _fuel,
                 price: price,
                 liters: _tankLiters,
+                badge: masBarata ? _etiquetaMasBarata() : null,
+                trailing: station.distancia == null
+                    ? null
+                    : _distancia(station.distancia!),
               ),
               const SizedBox(height: 8),
-              if (station.distancia != null)
-                Text(
-                  l10n.stationStraightLineKm(decimal(station.distancia!, 1)),
-                ),
               Text(
                 stale
                     ? l10n.stationStalePriceAt(_date(l10n, station.lastUpdate))

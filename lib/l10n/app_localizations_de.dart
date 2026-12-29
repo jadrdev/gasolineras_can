@@ -347,6 +347,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stationUnknownDate => 'unbekanntes Datum';
 
   @override
+  String get stationLowestPrice => 'Niedrigster Preis';
+
+  @override
+  String get stationStraightLineCaption => 'ca. Luftlinie';
+
+  @override
   String stationStraightLineKm(String km) {
     return 'Ca. $km km Luftlinie';
   }

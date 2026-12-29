@@ -98,6 +98,8 @@
   "stationClearSearchAll": "Clear search and show all Canary Islands",
   "stationRetry": "Try again",
   "stationUnknownDate": "unknown date",
+  "stationLowestPrice": "Lowest price",
+  "stationStraightLineCaption": "approx. straight line",
   "stationStraightLineKm": "About {km} km in a straight line",
   "stationUpdatedAt": "Updated · {date}",
   "stationStalePriceAt": "Price not updated recently · {date}",

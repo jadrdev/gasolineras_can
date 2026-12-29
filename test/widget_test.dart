@@ -7,7 +7,10 @@ import 'package:gasolineras_can/core/location.dart';
 import 'package:gasolineras_can/features/favoritos/data.dart';
 import 'package:gasolineras_can/features/favoritos/presentacion.dart';
 import 'package:gasolineras_can/features/gasolineras/data/gas_station_repository.dart';
+import 'package:gasolineras_can/features/gasolineras/fuel_colors.dart';
+import 'package:gasolineras_can/features/gasolineras/models/gas_station.dart';
 import 'package:gasolineras_can/features/gasolineras/presentacion/gas_station_list_page.dart';
+import 'package:gasolineras_can/features/gasolineras/presentacion/widgets/station_price_summary.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'support/stations.dart';
@@ -16,6 +19,14 @@ class TestStationRepository extends GasStationRepository {
   @override
   Future<StationCatalog> fetchCatalog({bool forceRefresh = false}) async =>
       StationCatalog(sampleStations(), DateTime.now());
+}
+
+class FreshStationRepository extends GasStationRepository {
+  FreshStationRepository(this.stations);
+  final List<GasStation> stations;
+  @override
+  Future<StationCatalog> fetchCatalog({bool forceRefresh = false}) async =>
+      StationCatalog(stations, DateTime.now());
 }
 
 class TestFavorites extends FavoriteRepository {
@@ -55,6 +66,7 @@ void main() {
     bool located = false,
     double textScale = 1,
     Brightness brightness = Brightness.light,
+    GasStationRepository? stationRepository,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -69,7 +81,7 @@ void main() {
           child: child!,
         ),
         home: GasStationListPage(
-          stationRepository: TestStationRepository(),
+          stationRepository: stationRepository ?? TestStationRepository(),
           favoriteRepository: TestFavorites(),
           locate: () async {
             if (!located) throw LocationPermissionException('denied');
@@ -209,6 +221,71 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('Lowest price is labelled and distance fits with large text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(375, 850);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final hoy = DateTime.now().toIso8601String();
+    await openList(
+      tester,
+      located: true,
+      textScale: 1.6,
+      stationRepository: FreshStationRepository([
+        GasStation.fromJson({...stationJson(), 'lastUpdate': hoy}),
+        GasStation.fromJson({
+          ...stationJson(id: 2, name: 'BARATA'),
+          'latitud': 28.50,
+          'Gasolina95': 1.2,
+          'lastUpdate': hoy,
+        }),
+      ]),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    final etiqueta = find.text('Precio más bajo');
+    expect(etiqueta, findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.ancestor(of: etiqueta, matching: find.byType(Card)),
+        matching: find.text('Barata'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('2,2 km'), findsOneWidget);
+  });
+
+  testWidgets('The badge never pushes the distance below the price', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('es'),
+        localizationsDelegates: delegadosIdioma,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Center(
+          child: SizedBox(
+            width: 400,
+            child: StationPriceSummary(
+              fuel: FuelType.g95,
+              price: 1.2,
+              liters: 0,
+              badge: SizedBox(key: Key('badge'), width: 200, height: 20),
+              trailing: SizedBox(key: Key('km'), width: 100, height: 20),
+            ),
+          ),
+        ),
+      ),
+    );
+    final precio = tester.getRect(
+      find.textContaining('1,200', findRichText: true).first,
+    );
+    final km = tester.getRect(find.byKey(const Key('km')));
+    expect(km.left, greaterThan(precio.right));
+    expect(km.bottom, moreOrLessEquals(precio.bottom, epsilon: 1));
+  });
 
   testWidgets('Favorite delete failure restores star and explains failure', (
     tester,

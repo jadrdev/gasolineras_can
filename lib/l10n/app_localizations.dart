@@ -685,6 +685,18 @@ abstract class AppLocalizations {
   /// **'fecha desconocida'**
   String get stationUnknownDate;
 
+  /// No description provided for @stationLowestPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio más bajo'**
+  String get stationLowestPrice;
+
+  /// No description provided for @stationStraightLineCaption.
+  ///
+  /// In es, this message translates to:
+  /// **'aprox. en línea recta'**
+  String get stationStraightLineCaption;
+
   /// No description provided for @stationStraightLineKm.
   ///
   /// In es, this message translates to:

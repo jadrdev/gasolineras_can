@@ -154,6 +154,8 @@
   "stationClearSearchAll": "Borrar búsqueda y ver toda Canarias",
   "stationRetry": "Reintentar",
   "stationUnknownDate": "fecha desconocida",
+  "stationLowestPrice": "Precio más bajo",
+  "stationStraightLineCaption": "aprox. en línea recta",
   "stationStraightLineKm": "{km} km aprox. en línea recta",
   "@stationStraightLineKm": {
     "placeholders": {

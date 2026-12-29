@@ -6,6 +6,7 @@ import 'package:gasolineras_can/core/config.dart';
 import 'package:gasolineras_can/core/directions_service.dart';
 import 'package:gasolineras_can/core/valoracion.dart';
 import 'package:gasolineras_can/features/favoritos/data.dart';
+import 'package:gasolineras_can/features/gasolineras/data/precio_mas_bajo.dart';
 import 'package:gasolineras_can/features/gasolineras/fuel_colors.dart';
 import 'package:gasolineras_can/features/gasolineras/models/gas_station.dart';
 import 'package:gasolineras_can/features/gasolineras/presentacion/details/gas_station_details.dart';
@@ -41,15 +42,26 @@ class _GasStationMapPageState extends State<GasStationMapPage> {
   /// Ancho del marcador en puntos de pantalla. El dibujo se hace a 3x para
   /// que se vea nítido; antes se mostraba a 90 puntos y se tapaban unos a otros.
   static const _markerWidth = 56.0;
-  static const _drawScale = 3 * _markerWidth / 90;
+  static const _bestMarkerWidth = 76.0;
 
-  Future<BitmapDescriptor> _buildPriceMarker(String text, Color color) async {
+  // La más barata: ámbar con letra oscura, más grande y con estrella, para que
+  // no dependa solo del color.
+  static const _bestColor = Color(0xFFFFC107);
+  static const _bestTextColor = Color(0xFF1B1B1B);
+
+  Future<BitmapDescriptor> _buildPriceMarker(
+    String text,
+    Color color, {
+    bool best = false,
+  }) async {
+    final width = best ? _bestMarkerWidth : _markerWidth;
+    final drawScale = 3 * width / 90;
     final pictureRecorder = ui.PictureRecorder();
-    final canvas = Canvas(pictureRecorder)..scale(_drawScale);
+    final canvas = Canvas(pictureRecorder)..scale(drawScale);
     const size = 90.0;
     final paint = Paint()..color = color;
     final borderPaint = Paint()
-      ..color = Colors.white
+      ..color = best ? _bestTextColor : Colors.white
       ..style = PaintingStyle.stroke
       ..strokeWidth = 4;
 
@@ -84,10 +96,10 @@ class _GasStationMapPageState extends State<GasStationMapPage> {
       textAlign: TextAlign.center,
     );
     textPainter.text = TextSpan(
-      text: text,
-      style: const TextStyle(
-        color: Colors.white,
-        fontSize: 24,
+      text: best ? '★$text' : text,
+      style: TextStyle(
+        color: best ? _bestTextColor : Colors.white,
+        fontSize: best ? 20 : 24,
         fontWeight: FontWeight.bold,
       ),
     );
@@ -101,17 +113,13 @@ class _GasStationMapPageState extends State<GasStationMapPage> {
     );
 
     final picture = pictureRecorder.endRecording();
-    final pixels = (size * _drawScale).round();
+    final pixels = (size * drawScale).round();
     final image = await picture.toImage(pixels, pixels);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
     final png = bytes!.buffer.asUint8List();
     image.dispose();
     picture.dispose();
-    return BitmapDescriptor.bytes(
-      png,
-      width: _markerWidth,
-      height: _markerWidth,
-    );
+    return BitmapDescriptor.bytes(png, width: width, height: width);
   }
 
   Future<Set<Marker>> _buildMarkers(List<GasStation> stations) async {
@@ -120,20 +128,25 @@ class _GasStationMapPageState extends State<GasStationMapPage> {
     final fuelName = widget.preferredFuel.label(l10n);
     final favoriteRepository = FavoriteRepository();
     final markers = <Marker>{};
+    final masBaratas = idsPrecioMasBajo(stations, widget.preferredFuel);
 
     for (final station in stations) {
       final price = station.priceFor(widget.preferredFuel);
 
       final label = price == null ? '—' : decimal(price, 3);
-      final icon = await (_icons[label] ??= _buildPriceMarker(
+      final best = masBaratas.contains(station.id);
+      final icon = await (_icons['$label-$best'] ??= _buildPriceMarker(
         label,
-        FuelColors.of(widget.preferredFuel),
+        best ? _bestColor : FuelColors.of(widget.preferredFuel),
+        best: best,
       ));
 
       markers.add(
         Marker(
           markerId: MarkerId('station-${station.id}'),
-          clusterManagerId: _cluster,
+          // La más barata no se agrupa: tiene que verse también de lejos.
+          clusterManagerId: best ? null : _cluster,
+          zIndexInt: best ? 1 : 0,
           position: LatLng(station.latitud, station.longitud),
           icon: icon,
           infoWindow: InfoWindow(

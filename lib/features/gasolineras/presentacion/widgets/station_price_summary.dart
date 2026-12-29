@@ -9,11 +9,20 @@ class StationPriceSummary extends StatelessWidget {
   final double? price;
   final double liters;
 
+  /// Aviso junto al combustible, por ejemplo «Precio más bajo».
+  final Widget? badge;
+
+  /// Dato a la derecha del precio, como la distancia. Con letra muy grande
+  /// baja de línea.
+  final Widget? trailing;
+
   const StationPriceSummary({
     super.key,
     required this.fuel,
     required this.price,
     required this.liters,
+    this.badge,
+    this.trailing,
   });
 
   @override
@@ -21,11 +30,9 @@ class StationPriceSummary extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final fuelName = fuel.label(l10n);
-    return Column(
+    final importe = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(fuelName, style: theme.textTheme.labelLarge),
-        const SizedBox(height: 2),
         if (price == null)
           Text(l10n.stationNoPrice)
         else ...[
@@ -59,6 +66,34 @@ class StationPriceSummary extends StatelessWidget {
               ),
             ),
         ],
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(fuelName, style: theme.textTheme.labelLarge),
+            ?badge,
+          ],
+        ),
+        const SizedBox(height: 2),
+        if (trailing == null)
+          importe
+        else
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.end,
+              spacing: 12,
+              runSpacing: 8,
+              children: [importe, trailing!],
+            ),
+          ),
       ],
     );
   }
