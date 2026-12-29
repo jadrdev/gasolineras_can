@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
 
-import '../../core/format.dart';
+import '../../core/widgets/distancia_destacada.dart';
 import '../../l10n/l10n.dart';
 import '../gasolineras/data/station_search.dart';
 import 'charging_detail_page.dart';
@@ -47,6 +47,22 @@ class ChargingListViewState extends State<ChargingListView> {
   late Future<List<ChargingPoint>> _points = _repository.all();
   bool _onlyFast = false;
   ConnectorKind? _connector;
+
+  /// Los que se ven ahora, para llevarlos al mapa.
+  List<ChargingPoint> _visibles = const [];
+
+  /// La llama el botón «Mapa» de la pantalla.
+  void abrirMapa() {
+    final points = _visibles;
+    if (points.isEmpty) return;
+    FocusScope.of(context).unfocus();
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        settings: const RouteSettings(name: rutaATodoElAncho),
+        builder: (_) => ChargingMapPage(points: points),
+      ),
+    );
+  }
 
   /// La llama el botón de recargar de la pantalla.
   Future<void> refresh() async {
@@ -112,66 +128,31 @@ class ChargingListViewState extends State<ChargingListView> {
             ],
           );
         }
-        final points = _visible(snapshot.data ?? []);
+        final points = _visibles = _visible(snapshot.data ?? []);
         return Column(
           children: [
             _filters(l10n),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 12,
-                runSpacing: 4,
-                children: [
-                  Text(
-                    widget.sortByPrice
-                        ? l10n.evCountByPrice(points.length)
-                        : l10n.evCountByDistance(points.length),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  SegmentedButton<bool>(
-                    showSelectedIcon: false,
-                    segments: [
-                      ButtonSegment(
-                        value: false,
-                        label: Text(l10n.stationViewList),
-                        icon: const Icon(Icons.view_list_outlined),
-                      ),
-                      ButtonSegment(
-                        value: true,
-                        label: Text(l10n.stationViewMap),
-                        icon: const Icon(Icons.map_outlined),
-                      ),
-                    ],
-                    selected: const {false},
-                    onSelectionChanged: points.isEmpty
-                        ? null
-                        : (selection) {
-                            if (!selection.first) return;
-                            FocusScope.of(context).unfocus();
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                settings: const RouteSettings(
-                                  name: rutaATodoElAncho,
-                                ),
-                                builder: (_) => ChargingMapPage(points: points),
-                              ),
-                            );
-                          },
-                  ),
-                ],
-              ),
-            ),
             Expanded(
               child: RefreshIndicator(
                 onRefresh: refresh,
                 child: ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.only(bottom: 100),
-                  itemCount: points.length + 1,
+                  // Recuento, puntos y fuentes.
+                  itemCount: points.length + 2,
                   itemBuilder: (context, index) {
-                    if (index == points.length) {
+                    if (index == 0) {
+                      return Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+                        child: Text(
+                          widget.sortByPrice
+                              ? l10n.evCountByPrice(points.length)
+                              : l10n.evCountByDistance(points.length),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      );
+                    }
+                    if (index == points.length + 1) {
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                         child: Column(
@@ -189,7 +170,7 @@ class ChargingListViewState extends State<ChargingListView> {
                         ),
                       );
                     }
-                    return _card(points[index]);
+                    return _card(points[index - 1]);
                   },
                 ),
               ),
@@ -267,12 +248,23 @@ class ChargingListViewState extends State<ChargingListView> {
               if (point.operator != null)
                 Text(point.operator!, style: theme.textTheme.bodySmall),
               const SizedBox(height: 8),
-              ChargingPriceSummary(point: point),
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.end,
+                  spacing: 12,
+                  runSpacing: 8,
+                  children: [
+                    ChargingPriceSummary(point: point),
+                    if (point.distance != null)
+                      DistanciaDestacada(km: point.distance!),
+                  ],
+                ),
+              ),
               const SizedBox(height: 8),
               ConnectorChips(point: point),
               const SizedBox(height: 8),
-              if (point.distance != null)
-                Text(l10n.stationStraightLineKm(decimal(point.distance!, 1))),
               if (point.available != null &&
                   point.status != ChargingStatus.notOperational)
                 ChargingOccupancy(

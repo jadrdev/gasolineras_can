@@ -372,7 +372,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Tankstellen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
-  String get stationSearchHint => 'Marke, Adresse oder Gemeinde';
+  String get stationSearchHint => 'Marke, Straße, Ort';
 
   @override
   String get stationClearSearch => 'Suche löschen';

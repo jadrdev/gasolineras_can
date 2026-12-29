@@ -369,7 +369,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t load petrol stations. Check your connection and try again.';
 
   @override
-  String get stationSearchHint => 'Brand, address or municipality';
+  String get stationSearchHint => 'Brand, street or town';
 
   @override
   String get stationClearSearch => 'Clear search';

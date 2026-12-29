@@ -104,7 +104,7 @@
   "stationUpdatedAt": "Aktualisiert · {date}",
   "stationStalePriceAt": "Preis nicht aktuell · {date}",
   "stationLoadError": "Tankstellen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
-  "stationSearchHint": "Marke, Adresse oder Gemeinde",
+  "stationSearchHint": "Marke, Straße, Ort",
   "stationClearSearch": "Suche löschen",
   "stationNoPrice": "Kein Preis verfügbar",
   "stationPricePerLitreSemantics": "{fuel}: {price} Euro pro Liter",

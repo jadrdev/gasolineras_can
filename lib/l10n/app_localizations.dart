@@ -724,7 +724,7 @@ abstract class AppLocalizations {
   /// No description provided for @stationSearchHint.
   ///
   /// In es, this message translates to:
-  /// **'Marca, dirección o municipio'**
+  /// **'Marca, calle o lugar'**
   String get stationSearchHint;
 
   /// No description provided for @stationClearSearch.

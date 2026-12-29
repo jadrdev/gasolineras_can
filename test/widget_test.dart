@@ -222,6 +222,17 @@ void main() {
     },
   );
 
+  testWidgets('Stale price warning sits above the price', (tester) async {
+    await openList(tester);
+    final aviso = find.textContaining('Precio sin actualización reciente');
+    expect(aviso, findsWidgets);
+    final precio = find.textContaining(' €/L', findRichText: true);
+    expect(
+      tester.getRect(aviso.first).bottom,
+      lessThanOrEqualTo(tester.getRect(precio.first).top),
+    );
+  });
+
   testWidgets('Lowest price is labelled and distance fits with large text', (
     tester,
   ) async {

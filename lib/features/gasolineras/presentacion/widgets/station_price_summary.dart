@@ -16,6 +16,9 @@ class StationPriceSummary extends StatelessWidget {
   /// baja de línea.
   final Widget? trailing;
 
+  /// Advertencia justo encima del precio, por ejemplo si es antiguo.
+  final Widget? notice;
+
   const StationPriceSummary({
     super.key,
     required this.fuel,
@@ -23,6 +26,7 @@ class StationPriceSummary extends StatelessWidget {
     required this.liters,
     this.badge,
     this.trailing,
+    this.notice,
   });
 
   @override
@@ -81,6 +85,7 @@ class StationPriceSummary extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 2),
+        ?notice,
         if (trailing == null)
           importe
         else

@@ -1,7 +1,7 @@
 import '../../recarga/charging_point.dart';
 import '../../recarga/charging_detail_page.dart';
 import 'dart:math' show min;
-import 'package:gasolineras_can/core/format.dart';
+import 'package:gasolineras_can/core/widgets/distancia_destacada.dart';
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -374,9 +374,29 @@ class _GasStationListPageState extends State<GasStationListPage> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-              child: StationSearchField(
-                controller: _search,
-                onChanged: (value) => setState(() => _query = value),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: StationSearchField(
+                      controller: _search,
+                      onChanged: (value) => setState(() => _query = value),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton.tonalIcon(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(0, 48),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                    ),
+                    onPressed: _electric
+                        ? () => _chargingKey.currentState?.abrirMapa()
+                        : filtered.isEmpty
+                        ? null
+                        : () => _abrirMapa(filtered),
+                    icon: const Icon(Icons.map_outlined),
+                    label: Text(l10n.stationViewMap),
+                  ),
+                ],
               ),
             ),
             Padding(
@@ -523,65 +543,6 @@ class _GasStationListPageState extends State<GasStationListPage> {
                   l10n.stationOfflineNotice(_date(l10n, state.fetchedAt)),
                 ),
               ),
-            if (!_electric && state is GasStationLoaded)
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 4,
-                ),
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 12,
-                  runSpacing: 4,
-                  children: [
-                    Text(
-                      _sort == SortBy.precio
-                          ? l10n.stationCountByPrice(filtered.length)
-                          : l10n.stationCountByDistance(filtered.length),
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    SegmentedButton<bool>(
-                      showSelectedIcon: false,
-                      segments: [
-                        ButtonSegment(
-                          value: false,
-                          label: Text(l10n.stationViewList),
-                          icon: MediaQuery.textScalerOf(context).scale(14) > 18
-                              ? null
-                              : const Icon(Icons.view_list_outlined),
-                        ),
-                        ButtonSegment(
-                          value: true,
-                          label: Text(l10n.stationViewMap),
-                          icon: MediaQuery.textScalerOf(context).scale(14) > 18
-                              ? null
-                              : const Icon(Icons.map_outlined),
-                        ),
-                      ],
-                      selected: const {false},
-                      onSelectionChanged: filtered.isEmpty
-                          ? null
-                          : (selection) {
-                              if (!selection.first) return;
-                              FocusScope.of(context).unfocus();
-                              Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  settings: const RouteSettings(
-                                    name: rutaATodoElAncho,
-                                  ),
-                                  builder: (_) => GasStationMapPage(
-                                    stations: filtered,
-                                    preferredFuel: _fuel,
-                                    tankLiters: _tankLiters,
-                                  ),
-                                ),
-                              );
-                            },
-                    ),
-                  ],
-                ),
-              ),
             if (!_electric)
               Expanded(
                 child: RefreshIndicator(
@@ -589,7 +550,8 @@ class _GasStationListPageState extends State<GasStationListPage> {
                   child: state is GasStationLoaded
                       ? ListView.builder(
                           physics: const AlwaysScrollableScrollPhysics(),
-                          itemCount: filtered.isEmpty ? 1 : filtered.length,
+                          // La primera línea es el recuento: se va al bajar.
+                          itemCount: filtered.isEmpty ? 1 : filtered.length + 1,
                           itemBuilder: (context, index) => filtered.isEmpty
                               ? Padding(
                                   padding: const EdgeInsets.all(24),
@@ -609,10 +571,31 @@ class _GasStationListPageState extends State<GasStationListPage> {
                                     ],
                                   ),
                                 )
+                              : index == 0
+                              ? Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    12,
+                                    0,
+                                    12,
+                                    4,
+                                  ),
+                                  child: Text(
+                                    _sort == SortBy.precio
+                                        ? l10n.stationCountByPrice(
+                                            filtered.length,
+                                          )
+                                        : l10n.stationCountByDistance(
+                                            filtered.length,
+                                          ),
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodySmall,
+                                  ),
+                                )
                               : _stationCard(
-                                  filtered[index],
+                                  filtered[index - 1],
                                   masBarata: masBaratas.contains(
-                                    filtered[index].id,
+                                    filtered[index - 1].id,
                                   ),
                                 ),
                         )
@@ -689,30 +672,42 @@ class _GasStationListPageState extends State<GasStationListPage> {
     );
   }
 
-  Widget _distancia(double km) {
+  /// Va pegado al precio: avisa antes de fiarse de él.
+  Widget _avisoPrecioAntiguo(GasStation station) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    final texto = decimal(km, 1);
-    return Semantics(
-      label: l10n.stationStraightLineKm(texto),
-      excludeSemantics: true,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Text(
-            '$texto km',
-            style: theme.textTheme.titleLarge?.copyWith(
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(
+          Icons.warning_amber_rounded,
+          size: 18,
+          color: theme.colorScheme.error,
+        ),
+        const SizedBox(width: 4),
+        Expanded(
+          child: Text(
+            l10n.stationStalePriceAt(_date(l10n, station.lastUpdate)),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.error,
               fontWeight: FontWeight.w600,
             ),
           ),
-          Text(
-            l10n.stationStraightLineCaption,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
+        ),
+      ],
+    );
+  }
+
+  void _abrirMapa(List<GasStation> stations) {
+    FocusScope.of(context).unfocus();
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        settings: const RouteSettings(name: rutaATodoElAncho),
+        builder: (_) => GasStationMapPage(
+          stations: stations,
+          preferredFuel: _fuel,
+          tankLiters: _tankLiters,
+        ),
       ),
     );
   }
@@ -795,17 +790,18 @@ class _GasStationListPageState extends State<GasStationListPage> {
                 badge: masBarata ? _etiquetaMasBarata() : null,
                 trailing: station.distancia == null
                     ? null
-                    : _distancia(station.distancia!),
+                    : DistanciaDestacada(km: station.distancia!),
+                notice: stale && price != null
+                    ? _avisoPrecioAntiguo(station)
+                    : null,
               ),
-              const SizedBox(height: 8),
-              Text(
-                stale
-                    ? l10n.stationStalePriceAt(_date(l10n, station.lastUpdate))
-                    : l10n.stationUpdatedAt(_date(l10n, station.lastUpdate)),
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: stale ? Theme.of(context).colorScheme.error : null,
+              if (!stale) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.stationUpdatedAt(_date(l10n, station.lastUpdate)),
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
-              ),
+              ],
             ],
           ),
         ),

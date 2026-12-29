@@ -181,7 +181,7 @@
     }
   },
   "stationLoadError": "No se pudieron cargar las gasolineras. Comprueba la conexión y vuelve a intentarlo.",
-  "stationSearchHint": "Marca, dirección o municipio",
+  "stationSearchHint": "Marca, calle o lugar",
   "stationClearSearch": "Borrar búsqueda",
   "stationNoPrice": "Sin precio disponible",
   "stationPricePerLitreSemantics": "{fuel}: {price} euros por litro",

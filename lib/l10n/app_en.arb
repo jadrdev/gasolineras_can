@@ -104,7 +104,7 @@
   "stationUpdatedAt": "Updated · {date}",
   "stationStalePriceAt": "Price not updated recently · {date}",
   "stationLoadError": "Couldn't load petrol stations. Check your connection and try again.",
-  "stationSearchHint": "Brand, address or municipality",
+  "stationSearchHint": "Brand, street or town",
   "stationClearSearch": "Clear search",
   "stationNoPrice": "No price available",
   "stationPricePerLitreSemantics": "{fuel}: {price} euros per litre",

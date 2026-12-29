@@ -372,7 +372,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron cargar las gasolineras. Comprueba la conexión y vuelve a intentarlo.';
 
   @override
-  String get stationSearchHint => 'Marca, dirección o municipio';
+  String get stationSearchHint => 'Marca, calle o lugar';
 
   @override
   String get stationClearSearch => 'Borrar búsqueda';
