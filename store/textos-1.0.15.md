@@ -33,4 +33,4 @@ App Store: los mismos textos en es, en-GB y de.
 - **App Store:** build 32 subida el 29/12 con `xcodebuild -exportArchive`; novedades en es/en-GB/de y nota para revisión puestas. **Enviada a revisión el 29/12**, publicación automática.
 - **Google Play:** AAB 32 (1.0.15) en Producción, con notas en es-ES/en-GB/de-DE. **Enviada a revisión el 29/12**, lanzamiento completo.
 - **Al publicarse:** actualizar la frase sobre Precioil en `docs/privacy-policy.html`.
-- **Pendiente:** las capturas de las dos fichas son de noviembre y enseñan la lista y el mapa anteriores.
+- **Capturas:** nuevas en `store/marketing` (es/en/de, 30/12), sin subir a las tiendas. Google Play: al publicarse la 1.0.15. App Store: con la próxima versión.
