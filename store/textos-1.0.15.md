@@ -30,7 +30,7 @@ App Store: los mismos textos en es, en-GB y de.
 ## Estado
 
 - **Probada** el 29/12 en iPhone 12 Pro y Xiaomi 12T (letra al 117 %).
-- **App Store:** build 32 subida el 29/12 con `xcodebuild -exportArchive`; novedades en es/en-GB/de y nota para revisión puestas. **Enviada a revisión el 29/12**, publicación automática.
-- **Google Play:** AAB 32 (1.0.15) en Producción, con notas en es-ES/en-GB/de-DE. **Enviada a revisión el 29/12**, lanzamiento completo.
-- **Al publicarse:** actualizar la frase sobre Precioil en `docs/privacy-policy.html`.
-- **Capturas:** nuevas en `store/marketing` (es/en/de, 30/12), sin subir a las tiendas. Google Play: al publicarse la 1.0.15. App Store: con la próxima versión.
+- **App Store:** build 32 subida el 29/12 con `xcodebuild -exportArchive`; novedades en es/en-GB/de y nota para revisión puestas. **Publicada el 29/12.**
+- **Google Play:** AAB 32 (1.0.15) en Producción, con notas en es-ES/en-GB/de-DE. **Publicada el 29/12.**
+- **Política de privacidad:** frase sobre Precioil actualizada el 30/12.
+- **Capturas:** nuevas en `store/marketing` (es/en/de, 30/12), Google Play: en borrador en la ficha, falta la declaración de recursos de IA y enviarlas a revisión. App Store: con la próxima versión.
